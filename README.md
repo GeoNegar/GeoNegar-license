@@ -1,0 +1,2 @@
+# GeoNegar-license
+لایسنس سامانه 
