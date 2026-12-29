@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#5b21b6">
+<meta name="referrer" content="no-referrer">
+<title>لایسنس ادمین ژئونگار</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--p:#5b21b6;--p2:#3b0f82;--pl:#ede9fe;--bg:#f5f3ff;--card:#fff;--tx:#1e1b2e;--mu:#6b6785;--bd:#ddd6fe;--ok:#15803d;--er:#b91c1c;--wa:#b45309}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.7;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header .lg{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+header h1{font-size:16px;margin:0;flex:1;line-height:1.3}header h1 small{display:block;font-weight:400;opacity:.8;font-size:11px}
+header button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:7px 12px;cursor:pointer}
+main{padding:14px 14px calc(84px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(60,20,120,.06)}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--p2)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--p)}
+textarea{min-height:130px;direction:rtl;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.ltr{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 16px;background:var(--p);color:#fff;font-weight:700;cursor:pointer;min-height:46px}
+.btn.s{background:var(--pl);color:var(--p2)}.btn.d{background:#fee2e2;color:var(--er)}.btn.w{width:100%}.btn.sm{padding:8px 12px;min-height:38px;font-size:13px}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row>.fix{flex:none}
+.seg{display:flex;background:var(--pl);border-radius:12px;padding:3px;gap:3px}.seg button{flex:1;border:0;background:none;padding:9px;border-radius:10px;cursor:pointer;color:var(--p2)}
+.seg button.on{background:var(--p);color:#fff;font-weight:700}
+nav{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;border:0;background:none;padding:6px;border-radius:12px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;cursor:pointer}
+nav button.on{color:var(--p);background:var(--pl);font-weight:700}
+nav svg{width:22px;height:22px}
+.msg{padding:10px 12px;border-radius:12px;font-size:13px;margin:8px 0}.msg.i{background:var(--pl);color:var(--p2)}.msg.w{background:#fef3c7;color:#78350f}.msg.e{background:#fee2e2;color:var(--er)}.msg.o{background:#dcfce7;color:var(--ok)}
+.qr{text-align:center;margin:10px 0}.qr canvas{width:min(100%,320px);height:auto;image-rendering:pixelated;border:1px solid var(--bd);border-radius:10px;background:#fff}
+.code{font-family:ui-monospace,Menlo,monospace;direction:ltr;background:var(--pl);border-radius:10px;padding:6px 10px;display:inline-block;letter-spacing:1px}
+.pin{font-size:26px;font-weight:800;letter-spacing:6px;color:var(--p2);text-align:center;direction:ltr}
+.it{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff;cursor:pointer}
+.it b{font-size:15px}.it small{color:var(--mu);display:block}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;background:var(--pl);color:var(--p2);margin-inline-start:4px}.tag.x{background:#fee2e2;color:var(--er)}.tag.g{background:#dcfce7;color:var(--ok)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#1e1b2e;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;max-width:90%;font-size:13px;opacity:0;transition:.25s;pointer-events:none;text-align:center}
+#toast.on{opacity:1}
+.ov{position:fixed;inset:0;background:rgba(20,10,40,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 8px;color:var(--p2)}
+.full{padding:calc(24px + env(safe-area-inset-top)) 18px;max-width:480px;margin:0 auto}
+.full .logo{width:84px;height:84px;border-radius:24px;margin:10px auto;display:block}
+.full h1{text-align:center;color:var(--p2);font-size:20px;margin:6px 0}
+.full p.s{text-align:center;color:var(--mu);margin:0 0 10px;font-size:13px}
+video{width:100%;border-radius:14px;background:#000;max-height:60vh}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:13px}.kv span:first-child{color:var(--mu)}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:10px 0}.chk input{margin-top:6px;width:20px;height:20px;flex:none}
+</style>
+</head>
+<body>
+
+<!-- ============ ثبت اولیه ============ -->
+<div id="v-setup" class="full hide">
+ <img class="logo" src="icon-192.png" alt="">
+ <h1>لایسنس ادمین ژئونگار</h1><p class="s">صدور بستهٔ فعال‌سازی برای کاربران ژئونگار</p>
+ <div class="card">
+  <h2>ساخت کلید امضا</h2>
+  <div class="msg i">فقط یک رمز بزنید. کلید ساخته می‌شود و فایل پشتیبان خودکار دانلود می‌شود. رمز جایی ذخیره نمی‌شود؛ با فراموشی آن، کلید بازیابی نمی‌شود.</div>
+  <label>رمز مدیر (حداقل ۱۰ نویسه؛ بهتر است یک جملهٔ بلند باشد)</label><input type="password" id="sPw" autocomplete="new-password">
+  <label>تکرار رمز</label><input type="password" id="sPw2" autocomplete="new-password">
+  <div id="sMsg"></div>
+  <button class="btn w" id="sGo" style="margin-top:10px">ساخت کلید</button>
+ </div>
+ <button class="btn s w" id="sRestore">بازیابی از فایل پشتیبان (‎.gnlk‎)</button>
+</div>
+
+<!-- ============ قفل ============ -->
+<div id="v-lock" class="full hide">
+ <img class="logo" src="icon-192.png" alt="">
+ <h1>لایسنس ادمین ژئونگار</h1><p class="s">برای ادامه رمز مدیر را وارد کنید</p>
+ <div class="card">
+  <input type="password" id="lPw" autocomplete="current-password" placeholder="رمز مدیر">
+  <div id="lMsg"></div>
+  <button class="btn w" id="lGo" style="margin-top:10px">ورود</button>
+ </div>
+ <button class="btn s w" id="lRestore">بازیابی از فایل پشتیبان</button>
+</div>
+
+<!-- ============ برنامه ============ -->
+<div id="v-main" class="hide">
+ <header>
+  <div class="lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M13.5 9.5l2 2"/></svg></div>
+  <h1>لایسنس ادمین ژئونگار<small id="hSub"></small></h1>
+  <button id="hLock">قفل</button>
+ </header>
+ <main>
+  <!-- صدور -->
+  <section id="t-issue">
+   <div class="seg" style="margin-bottom:12px"><button id="mOne" class="on">یک کاربر</button><button id="mBatch">فهرست کاربران</button></div>
+   <div id="pOne" class="card">
+    <h2>صدور بستهٔ فعال‌سازی</h2>
+    <label>نام کاربر (در برنامه، همین نام «نام کاربری» حساب می‌شود)</label><input type="text" id="iName" maxlength="60" autocomplete="off">
+    <label>برنامه</label><div class="seg" id="iApp"><button data-a="L" class="on">لایت</button><button data-a="A">ادمین (کامل)</button></div>
+    <label>کد دستگاه کاربر (از صفحهٔ ساخت حساب برنامه یا تصویر QR آن)</label>
+    <input type="text" id="iDev" class="ltr" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters">
+    <div class="row" style="margin-top:6px"><button class="btn s sm" id="iScan">اسکن QR دستگاه</button><button class="btn s sm" id="iImg">انتخاب تصویر QR</button></div>
+    <input type="file" id="iImgF" accept="image/*" class="hide">
+    <div id="iDevMsg" style="font-size:12px;margin-top:4px"></div>
+    <label>مدت اعتبار</label>
+    <div class="row"><select id="iDays"><option value="0">بدون انقضا</option><option value="30">۳۰ روز</option><option value="90">۹۰ روز</option><option value="180">۱۸۰ روز</option><option value="365">۳۶۵ روز</option><option value="-1">تعداد روز دلخواه…</option></select><input type="number" id="iDaysN" min="1" max="3650" placeholder="روز" class="hide"></div>
+    <div class="chk"><input type="checkbox" id="iPinCk"><label for="iPinCk" style="margin:0;color:var(--tx)">قفل با PIN کوتاه (PIN را جدا از بسته به کاربر بدهید)</label></div>
+    <div id="iPinBox" class="row hide"><input type="text" id="iPin" class="ltr" maxlength="6" inputmode="numeric" placeholder="۶ رقم"><button class="btn s sm fix" id="iPinGen">تولید</button></div>
+    <div id="iMsg"></div>
+    <button class="btn w" id="iGo" style="margin-top:10px">صدور لایسنس</button>
+   </div>
+   <div id="pBatch" class="card hide">
+    <h2>صدور گروهی</h2>
+    <div class="msg i">هر خط یک کاربر: <span class="code">نام ، کد دستگاه</span> — مثال: <span class="code">علی رضایی, K7M2P-9XQ4D</span></div>
+    <textarea id="bTxt" placeholder="نام، کد دستگاه"></textarea>
+    <label>برنامه</label><div class="seg" id="bApp"><button data-a="L" class="on">لایت</button><button data-a="A">ادمین (کامل)</button></div>
+    <label>مدت اعتبار (روز؛ ۰ = بدون انقضا)</label><input type="number" id="bDays" value="0" min="0" max="3650">
+    <div class="chk"><input type="checkbox" id="bPinCk"><label for="bPinCk" style="margin:0;color:var(--tx)">برای هر نفر PIN تصادفی بساز</label></div>
+    <div id="bMsg"></div>
+    <button class="btn w" id="bRun" style="margin-top:10px">صدور و ساخت فایل ZIP</button>
+   </div>
+   <div id="issueRes"></div>
+  </section>
+
+  <!-- فهرست -->
+  <section id="t-list" class="hide">
+   <div class="card"><input type="search" id="lq" placeholder="جستجو در نام یا کد دستگاه"><div class="row" style="margin-top:8px"><button class="btn s sm" id="lCsv">خروجی فهرست (CSV)</button></div></div>
+   <div id="lList"></div>
+  </section>
+
+  <!-- تنظیمات -->
+  <section id="t-set" class="hide">
+   <div class="card"><h2>کلید امضا</h2>
+    <div class="kv"><span>اثر انگشت کلید عمومی</span><span class="code" id="sFp"></span></div>
+    <div class="kv"><span>تعداد لایسنس صادرشده</span><span id="sCnt"></span></div>
+    <div class="row" style="margin-top:10px"><button class="btn s sm" id="sPubDl">کلید عمومی</button><button class="btn s sm" id="sBakDl">فایل پشتیبان</button></div>
+    <div class="msg i" style="margin-top:10px">کلید عمومی را با ابزار <span class="code">set-lic-pub.js</span> داخل برنامهٔ لایت/ادمین قرار می‌دهند. فقط لایسنس‌هایی پذیرفته می‌شوند که با همین کلید امضا شده باشند.</div>
+   </div>
+   <div class="card"><h2>آدرس برنامه‌ها (برای ساخت لینک)</h2>
+    <label>آدرس برنامهٔ لایت</label><input type="text" id="uL" class="ltr" placeholder="https://…/index.html">
+    <label>آدرس برنامهٔ ادمین</label><input type="text" id="uA" class="ltr" placeholder="https://…/index.html">
+    <div class="msg i">اگر آدرس را نگذارید، فقط متن بسته، فایل و QR ساخته می‌شود (برای برنامه‌ای که با لینک باز نمی‌شود). لینک و QR هر دو شامل نام و کد دستگاه کاربرند؛ جز برای خود کاربر نفرستید.</div>
+    <button class="btn s w" id="uSave">ذخیره</button>
+   </div>
+   <div class="card"><h2>رمز مدیر</h2>
+    <label>رمز فعلی</label><input type="password" id="cpOld" autocomplete="current-password">
+    <label>رمز جدید (حداقل ۱۰ نویسه)</label><input type="password" id="cpNew" autocomplete="new-password">
+    <div id="cpMsg"></div><button class="btn s w" id="cpGo" style="margin-top:8px">تغییر رمز</button>
+    <div class="msg w" style="margin-top:8px">بعد از تغییر رمز، یک فایل پشتیبان تازه بگیرید؛ پشتیبان قبلی با رمز قدیمی باز می‌شود.</div>
+   </div>
+   <div class="card"><h2>دربارهٔ برنامه</h2>
+    <div class="kv"><span>نسخه</span><span>01.00.01</span></div>
+    <div class="msg i">این برنامه هیچ اتصال شبکه‌ای ندارد و هیچ داده‌ای ارسال نمی‌کند. کلید و فهرست فقط روی همین دستگاه می‌مانند.</div>
+    <button class="btn d w" id="sReset" style="margin-top:8px">پاک کردن همهٔ داده‌ها</button>
+   </div>
+  </section>
+ </main>
+ <nav>
+  <button data-t="issue" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>صدور</button>
+  <button data-t="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>فهرست</button>
+  <button data-t="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>تنظیمات</button>
+ </nav>
+</div>
+
+<div id="ov" class="ov hide"><div class="sheet" id="sheet"></div></div>
+<div id="scanOv" class="ov hide" style="align-items:center"><div class="sheet" style="border-radius:20px;max-width:480px"><h3>اسکن QR کد دستگاه</h3><video id="scV" playsinline muted></video><div id="scM" class="msg i">دوربین را روبه‌روی QR صفحهٔ کاربر بگیرید.</div><button class="btn s w" id="scX">بستن</button></div></div>
+<div id="toast"></div>
+<input type="file" id="fRestore" accept=".gnlk,.json,application/json,text/plain" class="hide">
+
+<script src="lib/jsQR.min.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script>
+/* GNQR — تولید QR Code (حالت بایت، UTF-8) بدون کتابخانهٔ بیرونی. استفاده:
+   const m = GNQR.make('متن', 'M');   // m = {size, get(x,y)}  ('L' | 'M' | 'Q' | 'H')
+   GNQR.draw(canvas, 'متن', {ecc:'M', scale:6, quiet:4})  */
+const GNQR=(()=>{
+ const ECW=[[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+  [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
+  [-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+  [-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]];
+ const NBL=[[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+  [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
+  [-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
+  [-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]];
+ const LV={L:0,M:1,Q:2,H:3},FMT={L:1,M:0,Q:3,H:2};
+ const rawMods=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
+ const dataCw=(v,l)=>Math.floor(rawMods(v)/8)-ECW[l][v]*NBL[l][v];
+ /* GF(256) */
+ const EXP=new Uint8Array(512),LOG=new Uint8Array(256);{let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D}for(let i=255;i<512;i++)EXP[i]=EXP[i-255]}
+ const gmul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+ const rsGen=d=>{let r=[1];for(let i=0;i<d;i++){const n=new Array(r.length+1).fill(0);for(let j=0;j<r.length;j++){n[j]^=r[j];n[j+1]^=gmul(r[j],EXP[i])}r=n}return r.slice(1)};
+ const rsRem=(data,gen)=>{const res=new Array(gen.length).fill(0);for(const b of data){const f=b^res.shift();res.push(0);for(let i=0;i<gen.length;i++)res[i]^=gmul(gen[i],f)}return res};
+ const utf8=s=>{if(typeof TextEncoder!=='undefined')return Array.from(new TextEncoder().encode(s));return Array.from(Buffer.from(s,'utf8'))};
+ function make(text,ecc){
+  const l=LV[ecc||'M'];if(l===undefined)throw new Error('ecc');const bytes=utf8(String(text));
+  let ver=1;for(;;ver++){if(ver>40)throw new Error('متن برای QR بیش از حد بزرگ است');
+   const cc=ver<10?8:16;if(4+cc+bytes.length*8<=dataCw(ver,l)*8)break}
+  const cc=ver<10?8:16,bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+  put(4,4);put(bytes.length,cc);for(const b of bytes)put(b,8);
+  const cap=dataCw(ver,l)*8;put(0,Math.min(4,cap-bits.length));while(bits.length%8)bits.push(0);
+  for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+  const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bits[i+j];data.push(b)}
+  /* بلوک‌ها و EC */
+  const nb=NBL[l][ver],ecl=ECW[l][ver],raw=Math.floor(rawMods(ver)/8),ns=nb-raw%nb,sl=Math.floor(raw/nb),gen=rsGen(ecl),blocks=[];
+  for(let i=0,k=0;i<nb;i++){const len=sl-ecl+(i<ns?0:1),d=data.slice(k,k+len);k+=len;const e=rsRem(d,gen);if(i<ns)d.push(0);blocks.push({d,e})}
+  const all=[];for(let i=0;i<blocks[0].d.length;i++)blocks.forEach((b,j)=>{if(i!==sl-ecl||j>=ns)all.push(b.d[i])});
+  for(let i=0;i<ecl;i++)blocks.forEach(b=>all.push(b.e[i]));
+  /* ماتریس */
+  const n=ver*4+17,mod=[],fn=[];for(let i=0;i<n;i++){mod.push(new Array(n).fill(false));fn.push(new Array(n).fill(false))}
+  const setF=(x,y,d)=>{mod[y][x]=d;fn[y][x]=true};
+  for(let i=0;i<n;i++){setF(6,i,i%2===0);setF(i,6,i%2===0)}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<n&&y>=0&&y<n)setF(x,y,d!==2&&d!==4)}};
+  finder(3,3);finder(n-4,3);finder(3,n-4);
+  const ap=[];if(ver>1){const na=Math.floor(ver/7)+2,st=ver===32?26:Math.ceil((ver*4+4)/(na*2-2))*2;ap.push(6);for(let p=n-7;ap.length<na;p-=st)ap.splice(1,0,p)}
+  for(let i=0;i<ap.length;i++)for(let j=0;j<ap.length;j++){if((i===0&&j===0)||(i===0&&j===ap.length-1)||(i===ap.length-1&&j===0))continue;
+   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)setF(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+  const fmtBits=mask=>{const d=FMT[ecc||'M']<<3|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);return(d<<10|r)^0x5412};
+  const drawFmt=mask=>{const b=fmtBits(mask),g=i=>((b>>>i)&1)!==0;
+   for(let i=0;i<=5;i++)setF(8,i,g(i));setF(8,7,g(6));setF(8,8,g(7));setF(7,8,g(8));for(let i=9;i<15;i++)setF(14-i,8,g(i));
+   for(let i=0;i<8;i++)setF(n-1-i,8,g(i));for(let i=8;i<15;i++)setF(8,n-15+i,g(i));setF(8,n-8,true)};
+  drawFmt(0);
+  if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=ver<<12|r;
+   for(let i=0;i<18;i++){const v=((b>>>i)&1)!==0,a=n-11+i%3,c=Math.floor(i/3);setF(a,c,v);setF(c,a,v)}}
+  /* قرار دادن کدواژه‌ها */
+  let bi=0;const tot=all.length*8;
+  for(let right=n-1;right>=1;right-=2){if(right===6)right=5;
+   for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?n-1-vert:vert;
+    if(!fn[y][x]&&bi<tot){mod[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)!==0;bi++}}}
+  const MASK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  const applyMask=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!fn[y][x]&&MASK[m](x,y))mod[y][x]=!mod[y][x]};
+  const penalty=()=>{let res=0;
+   for(let pass=0;pass<2;pass++){for(let a=0;a<n;a++){let run=1,prev=null;
+     const get=b=>pass?mod[b][a]:mod[a][b];
+     let rl=[];for(let b=0;b<n;b++){const c=get(b);if(c===prev)run++;else{if(prev!==null)rl.push([prev,run]);prev=c;run=1}}rl.push([prev,run]);
+     for(const[c,r]of rl)if(r>=5)res+=3+r-5;
+     /* الگوی شبه‌کاشف 1:1:3:1:1 */
+     const s=[];for(let b=0;b<n;b++)s.push(get(b)?1:0);const str=s.join('');
+     for(let i=0;i+11<=str.length;i++){const w=str.substr(i,11);if(w==='00001011101'||w==='10111010000')res+=40}}}
+   for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=mod[y][x];if(c===mod[y][x+1]&&c===mod[y+1][x]&&c===mod[y+1][x+1])res+=3}
+   let dark=0;for(const r of mod)for(const c of r)if(c)dark++;const t=n*n;res+=(Math.ceil(Math.abs(dark*20-t*10)/t)-1)*10;return res};
+  let best=0,bp=Infinity;for(let m=0;m<8;m++){applyMask(m);drawFmt(m);const p=penalty();if(p<bp){bp=p;best=m}applyMask(m)}
+  applyMask(best);drawFmt(best);
+  return{size:n,version:ver,mask:best,get:(x,y)=>mod[y][x]};
+ }
+ function draw(cv,text,o){o=o||{};const m=make(text,o.ecc||'M'),q=o.quiet==null?4:o.quiet,sc=o.scale||6,px=(m.size+q*2)*sc;
+  cv.width=cv.height=px;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,px,px);g.fillStyle='#000';
+  for(let y=0;y<m.size;y++)for(let x=0;x<m.size;x++)if(m.get(x,y))g.fillRect((x+q)*sc,(y+q)*sc,sc,sc);return m}
+ return{make,draw,capacity:(ver,ecc)=>Math.floor(dataCw(ver,LV[ecc||'M'])-(ver<10?2:3))};
+})();
+
+
+</script>
+<script>
+/* GNLIC — هستهٔ لایسنس ژئونگار (صدور و بررسی). امضا: ECDSA P-256 / SHA-256.
+   قالب توکن:   GNL1.<payload base64url>.<signature base64url>      (بدون PIN)
+                GNL2.<salt16|iv12|AES-GCM(توکن GNL1) base64url>       (قفل‌شده با PIN)
+   payload (JSON فشرده): {t:'GNL',v:1,n:نام,a:'L'|'A',d:'XXXXX-XXXXX',i:روزِ صدور,e:روزِ انقضا یا 0,id:شناسه}
+   «روز» = تعداد روز از 1970-01-01 (UTC). */
+const GNLIC=(()=>{
+ const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',te=new TextEncoder(),td=new TextDecoder();
+ const b64u=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+ const ub=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+ const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+ const randCode=n=>{let s='';const r=rnd(n);for(let i=0;i<n;i++)s+=AL[r[i]%32];return s};
+ const newDevCode=()=>{const c=randCode(10);return c.slice(0,5)+'-'+c.slice(5)};
+ /* کد دستگاه را از هر متنی (کد خام، GNDEV:…، متن QR) بیرون می‌کشد؛ نامعتبر → '' */
+ const normDev=s=>{s=String(s||'').toUpperCase().replace(/^\s*GNDEV:/,'');const m=s.replace(/[^A-Z0-9]/g,'');if(m.length!==10)return'';for(const ch of m)if(!AL.includes(ch))return'';return m.slice(0,5)+'-'+m.slice(5)};
+ const today=()=>Math.floor(Date.now()/86400000);
+ const pbk=async(pin,salt,it)=>{const k=await crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
+ const PIN_IT=150000;
+ /* ---- صدور ---- */
+ async function issue(priv,o){
+  const dev=normDev(o.dev);if(!dev)throw new Error('کد دستگاه معتبر نیست');
+  const name=String(o.name||'').trim();if(!name)throw new Error('نام کاربر را وارد کنید');
+  if(o.app!=='L'&&o.app!=='A')throw new Error('برنامه نامعتبر است');
+  const i=today(),e=o.days>0?i+Math.floor(o.days):0;
+  const p={t:'GNL',v:1,n:name.slice(0,60),a:o.app,d:dev,i,e,id:randCode(6)};
+  const pb=te.encode(JSON.stringify(p)),sg=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},priv,pb));
+  let tok='GNL1.'+b64u(pb)+'.'+b64u(sg);
+  if(o.pin){const salt=rnd(16),iv=rnd(12),k=await pbk(String(o.pin),salt,PIN_IT),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(tok)));
+   const all=new Uint8Array(28+ct.length);all.set(salt,0);all.set(iv,16);all.set(ct,28);tok='GNL2.'+b64u(all)}
+  return{token:tok,payload:p};
+ }
+ /* ---- استخراج توکن از لینک / متن / فایل ---- */
+ const extract=t=>{const m=String(t||'').match(/GNL[12]\.[A-Za-z0-9_\-.]+/);return m?m[0].replace(/\.+$/,''):''};
+ const needsPin=tok=>/^GNL2\./.test(tok);
+ /* ---- بررسی ----
+    pub: JWK عمومی؛ ctx: {app:'L'|'A', dev:'XXXXX-XXXXX'}
+    خروجی: {ok, reason, payload}  reason ∈ format|pin|sig|app|dev|exp|ok */
+ async function open(text,pin,pub,ctx){
+  let tok=extract(text);if(!tok)return{ok:false,reason:'format'};
+  try{
+   if(tok.startsWith('GNL2.')){
+    if(!pin)return{ok:false,reason:'pin'};
+    const all=ub(tok.slice(5));if(all.length<45)return{ok:false,reason:'format'};
+    let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(16,28)},await pbk(String(pin),all.slice(0,16),PIN_IT),all.slice(28))}catch(e){return{ok:false,reason:'pin'}}
+    tok=td.decode(pt);
+   }
+   const m=/^GNL1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(tok);if(!m)return{ok:false,reason:'format'};
+   const pb=ub(m[1]),sg=ub(m[2]);if(sg.length!==64)return{ok:false,reason:'format'};
+   const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:pub.x,y:pub.y,ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+   if(!(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sg,pb)))return{ok:false,reason:'sig'};
+   const p=JSON.parse(td.decode(pb));if(p.t!=='GNL'||p.v!==1||typeof p.d!=='string')return{ok:false,reason:'format'};
+   if(ctx&&ctx.app&&p.a!==ctx.app)return{ok:false,reason:'app',payload:p};
+   if(ctx&&ctx.dev&&normDev(ctx.dev)!==p.d)return{ok:false,reason:'dev',payload:p};
+   if(p.e&&today()>p.e)return{ok:false,reason:'exp',payload:p};
+   return{ok:true,reason:'ok',payload:p,tok};
+  }catch(e){return{ok:false,reason:'format'}}
+ }
+ const MSG={format:'بستهٔ فعال‌سازی معتبر نیست.',pin:'PIN نادرست است یا وارد نشده است.',sig:'امضای بسته معتبر نیست (بسته دستکاری شده یا از مدیر دیگری است).',app:'این بسته برای برنامهٔ دیگری صادر شده است.',dev:'این بسته برای دستگاه دیگری صادر شده است.',exp:'مهلت این بسته تمام شده است.',ok:'بستهٔ فعال‌سازی معتبر است.'};
+ /* اثر انگشت کلید عمومی (برای مقایسهٔ چشمی) */
+ async function fingerprint(pub){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(pub.x+'.'+pub.y)));return Array.from(h.slice(0,8)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase().replace(/(.{4})/g,'$1-').slice(0,-1)}
+ return{b64u,ub,rnd,randCode,newDevCode,normDev,today,issue,extract,needsPin,open,MSG,fingerprint,AL};
+})();
+
+
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const te=new TextEncoder(),td=new TextDecoder(),G=GNLIC,VER='01.00.01';
+const FA='۰۱۲۳۴۵۶۷۸۹',fa=s=>String(s).replace(/\d/g,d=>FA[d]);
+let PRIV=null,PUB=null,REC=null,CFG={uL:'',uA:''},hiddenAt=0;
+/* ---------- پیام و کادرها ---------- */
+let tt;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||2600)}
+const msg=(el,type,t)=>{$(el).innerHTML=t?'<div class="msg '+type+'">'+esc(t)+'</div>':''};
+function sheet(html){$('#sheet').innerHTML=html;$('#ov').classList.remove('hide')}
+function closeSheet(){$('#ov').classList.add('hide');$('#sheet').innerHTML=''}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
+function ask(text,yes,no,danger){return new Promise(r=>{sheet('<h3>تأیید</h3><p>'+esc(text)+'</p><div class="row"><button class="btn '+(danger?'d':'')+'" id="aY">'+esc(yes||'بله')+'</button><button class="btn s" id="aN">'+esc(no||'انصراف')+'</button></div>');$('#aY').onclick=()=>{closeSheet();r(true)};$('#aN').onclick=()=>{closeSheet();r(false)}})}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e2){return false}}}
+/* ---------- تاریخ شمسی ---------- */
+function g2j(gy,gm,gd){const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];let jy=gy<=1600?0:979;gy-=gy<=1600?621:1600;const gy2=gm>2?gy+1:gy;
+ let days=365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)-80+gd+gdm[gm-1];jy+=33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;
+ if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30),jd=1+(days<186?days%31:(days-186)%30);return[jy,jm,jd]}
+function jf(day){if(!day)return'بدون انقضا';const d=new Date(day*86400000),j=g2j(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());return fa(j[0]+'/'+String(j[1]).padStart(2,'0')+'/'+String(j[2]).padStart(2,'0'))}
+/* ---------- پایگاه‌داده ---------- */
+let _db;const db=()=>_db||(_db=new Promise((ok,er)=>{const r=indexedDB.open('gnlic',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('log',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)}));
+const tx=async(s,m,f)=>{const d=await db();return new Promise((ok,er)=>{const t=d.transaction(s,m),o=t.objectStore(s),q=f(o);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>er(t.error)})};
+const kvGet=k=>tx('kv','readonly',o=>o.get(k)),kvSet=(k,v)=>tx('kv','readwrite',o=>o.put(v,k)),logAll=()=>tx('log','readonly',o=>o.getAll()),logPut=v=>tx('log','readwrite',o=>o.put(v)),logDel=id=>tx('log','readwrite',o=>o.delete(id));
+const clearAll=async()=>{await tx('kv','readwrite',o=>o.clear());await tx('log','readwrite',o=>o.clear())};
+/* ---------- کلید ---------- */
+const IT=600000;
+async function kdf(pw,salt,it){const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function makeRec(pw){
+ const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+ const pub=await crypto.subtle.exportKey('jwk',kp.publicKey),p8=await crypto.subtle.exportKey('pkcs8',kp.privateKey);
+ return wrapRec(pub,new Uint8Array(p8),pw)}
+async function wrapRec(pub,p8,pw){const salt=G.rnd(16),iv=G.rnd(12),k=await kdf(pw,salt,IT),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,p8));
+ return{v:1,pub:{kty:'EC',crv:'P-256',x:pub.x,y:pub.y},it:IT,salt:G.b64u(salt),iv:G.b64u(iv),ct:G.b64u(ct),ts:Date.now()}}
+async function unwrapP8(rec,pw){const k=await kdf(pw,G.ub(rec.salt),rec.it||IT);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:G.ub(rec.iv)},k,G.ub(rec.ct)))}
+async function unlockRec(rec,pw){const p8=await unwrapP8(rec,pw);return crypto.subtle.importKey('pkcs8',p8,{name:'ECDSA',namedCurve:'P-256'},false,['sign'])}
+const recOk=r=>r&&r.v===1&&r.pub&&r.pub.x&&r.pub.y&&r.salt&&r.iv&&r.ct&&typeof r.it==='number'&&r.it>=100000&&r.it<=5000000;
+const bakBlob=rec=>new Blob([JSON.stringify({gnlk:1,rec})],{type:'application/json'});
+const pubBlob=pub=>new Blob([JSON.stringify({kty:'EC',crv:'P-256',x:pub.x,y:pub.y})],{type:'application/json'});
+/* ---------- محدودیت تلاش ---------- */
+const fl=()=>{try{return JSON.parse(localStorage.getItem('gnl_f')||'{"n":0,"t":0}')}catch(e){return{n:0,t:0}}};
+const setFl=v=>{try{localStorage.setItem('gnl_f',JSON.stringify(v))}catch(e){}};
+function waitLeft(){const f=fl();if(f.n<5)return 0;const w=Math.min(900,30*Math.pow(2,f.n-5))*1000;return Math.max(0,f.t+w-Date.now())}
+/* ---------- نمایش صفحه‌ها ---------- */
+function view(id){['setup','lock','main'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==id))}
+function tab(t){['issue','list','set'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='list')renderList();if(t==='set')renderSet();window.scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+async function enter(){view('main');$('#hSub').textContent='نسخهٔ '+fa(VER);tab('issue');await loadCfg()}
+async function loadCfg(){const c=await kvGet('cfg');if(c)CFG=Object.assign(CFG,c);$('#uL').value=CFG.uL||'';$('#uA').value=CFG.uA||''}
+async function boot(){
+ try{REC=await kvGet('key')}catch(e){REC=null}
+ if(recOk(REC)){PUB=REC.pub;view('lock');$('#lPw').focus()}else view('setup');
+}
+function lock(){PRIV=null;$('#lPw').value='';closeSheet();$('#scanOv').classList.add('hide');stopScan();view('lock')}
+$('#hLock').onclick=lock;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(PRIV&&hiddenAt&&Date.now()-hiddenAt>120000)lock()});
+/* ---------- ثبت اولیه ---------- */
+$('#sGo').onclick=async()=>{const a=$('#sPw').value,b=$('#sPw2').value;
+ if(a.length<10)return msg('#sMsg','e','رمز باید دست‌کم ۱۰ نویسه باشد.');if(a!==b)return msg('#sMsg','e','دو رمز یکسان نیست.');
+ msg('#sMsg','i','در حال ساخت کلید…');$('#sGo').disabled=true;
+ try{REC=await makeRec(a);await kvSet('key',REC);PUB=REC.pub;PRIV=await unlockRec(REC,a);$('#sPw').value=$('#sPw2').value='';await enter();download(bakBlob(REC),'GeoNegar-License-Key-Backup.gnlk');sheet('<h3>کلید ساخته شد</h3><div class="msg w">فایل پشتیبان (GeoNegar-License-Key-Backup.gnlk) دانلود شد. آن را در جای امن نگه دارید؛ بدون آن، با گم شدن گوشی کلید از بین می‌رود.</div><button class="btn w" id="okB">متوجه شدم</button>');$('#okB').onclick=closeSheet}
+ catch(e){msg('#sMsg','e','ساخت کلید ممکن نشد: '+e.message)}$('#sGo').disabled=false};
+/* ---------- قفل ---------- */
+async function tryUnlock(){const w=waitLeft();if(w>0)return msg('#lMsg','e','تلاش‌های ناموفق زیاد بود؛ '+fa(Math.ceil(w/1000))+' ثانیه دیگر دوباره امتحان کنید.');
+ const pw=$('#lPw').value;if(!pw)return;msg('#lMsg','i','در حال بررسی…');$('#lGo').disabled=true;
+ try{PRIV=await unlockRec(REC,pw);setFl({n:0,t:0});$('#lPw').value='';msg('#lMsg','','');await enter()}
+ catch(e){const f=fl();f.n++;f.t=Date.now();setFl(f);msg('#lMsg','e','رمز نادرست است.')}$('#lGo').disabled=false}
+$('#lGo').onclick=tryUnlock;$('#lPw').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});
+/* ---------- بازیابی از پشتیبان ---------- */
+let restoreFrom='';
+const pickRestore=f=>{restoreFrom=f;$('#fRestore').value='';$('#fRestore').click()};
+$('#sRestore').onclick=()=>pickRestore('setup');$('#lRestore').onclick=()=>pickRestore('lock');
+$('#fRestore').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>20000)return toast('فایل پشتیبان معتبر نیست (حجم نامعمول)');
+ let rec;try{const j=JSON.parse(await f.text());rec=j.rec}catch(x){return toast('فایل پشتیبان معتبر نیست')}
+ if(!recOk(rec))return toast('فایل پشتیبان معتبر نیست');
+ sheet('<h3>بازیابی کلید</h3>'+(restoreFrom==='lock'?'<div class="msg w">کلید فعلی این دستگاه با کلید فایل جایگزین می‌شود؛ فهرست لایسنس‌ها حفظ می‌ماند.</div>':'')+'<label>رمز مدیر مربوط به این فایل</label><input type="password" id="rPw"><div id="rMsg"></div><div class="row" style="margin-top:10px"><button class="btn" id="rGo">بازیابی</button><button class="btn s" id="rX">انصراف</button></div>');
+ $('#rX').onclick=closeSheet;
+ $('#rGo').onclick=async()=>{msg('#rMsg','i','در حال بررسی…');try{const k=await unlockRec(rec,$('#rPw').value);REC=rec;PUB=rec.pub;PRIV=k;await kvSet('key',rec);closeSheet();toast('کلید بازیابی شد');await enter()}catch(x){msg('#rMsg','e','رمز نادرست است.')}}};
+/* ---------- اسکن و خواندن QR کد دستگاه ---------- */
+let scStream=null,scTimer=0;
+function stopScan(){clearInterval(scTimer);if(scStream){scStream.getTracks().forEach(t=>t.stop());scStream=null}const v=$('#scV');if(v)v.srcObject=null}
+const detNative=()=>('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null;
+async function decodeCanvas(cv,det){if(det){try{const r=await det.detect(cv);if(r&&r[0]&&r[0].rawValue)return r[0].rawValue}catch(e){}}
+ const g=cv.getContext('2d'),d=g.getImageData(0,0,cv.width,cv.height),r=jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'});return r?r.data:''}
+async function scanDevice(){
+ const ov=$('#scanOv');ov.classList.remove('hide');$('#scM').className='msg i';$('#scM').textContent='دوربین را روبه‌روی QR صفحهٔ کاربر بگیرید.';
+ try{scStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}catch(e){$('#scM').className='msg e';$('#scM').textContent='دسترسی به دوربین ممکن نشد؛ مجوز دوربین را بدهید یا از «انتخاب تصویر QR» استفاده کنید.';return}
+ const v=$('#scV');v.srcObject=scStream;await v.play().catch(()=>{});const cv=document.createElement('canvas'),det=detNative();let busy=false;
+ scTimer=setInterval(async()=>{if(busy||!v.videoWidth)return;busy=true;const s=Math.min(1,900/v.videoWidth);cv.width=Math.round(v.videoWidth*s);cv.height=Math.round(v.videoHeight*s);cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+  const t=await decodeCanvas(cv,det);busy=false;if(t){const c=G.normDev(t);if(c){stopScan();ov.classList.add('hide');setDev(c);toast('کد دستگاه خوانده شد')}else{$('#scM').className='msg w';$('#scM').textContent='این QR کد دستگاه ژئونگار نیست.'}}},250)}
+$('#scX').onclick=()=>{stopScan();$('#scanOv').classList.add('hide')};
+$('#iScan').onclick=scanDevice;$('#iImg').onclick=()=>{$('#iImgF').value='';$('#iImgF').click()};
+$('#iImgF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const bm=await createImageBitmap(f),s=Math.min(1,1600/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*s);cv.height=Math.round(bm.height*s);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+  const t=await decodeCanvas(cv,detNative()),c=G.normDev(t);if(c){setDev(c);toast('کد دستگاه خوانده شد')}else msg('#iDevMsg','e','کد دستگاه ژئونگار در این تصویر پیدا نشد.')}catch(x){msg('#iDevMsg','e','خواندن تصویر ممکن نشد.')}};
+function setDev(c){$('#iDev').value=c;devCheck()}
+function devCheck(){const v=$('#iDev').value;if(!v.trim()){$('#iDevMsg').innerHTML='';return''}const c=G.normDev(v);$('#iDevMsg').innerHTML=c?'<span style="color:var(--ok)">✓ کد دستگاه معتبر است</span>':'<span style="color:var(--er)">کد باید ۱۰ نویسه (حرف و عدد) باشد، مثل K7M2P-9XQ4D</span>';return c}
+$('#iDev').oninput=devCheck;
+/* ---------- فرم صدور ---------- */
+let appSel='L',bAppSel='L';
+const segInit=(sel,cb)=>$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.a)});
+segInit('#iApp',a=>appSel=a);segInit('#bApp',a=>bAppSel=a);
+$('#mOne').onclick=()=>{$('#mOne').classList.add('on');$('#mBatch').classList.remove('on');$('#pOne').classList.remove('hide');$('#pBatch').classList.add('hide');$('#issueRes').innerHTML=''};
+$('#mBatch').onclick=()=>{$('#mBatch').classList.add('on');$('#mOne').classList.remove('on');$('#pBatch').classList.remove('hide');$('#pOne').classList.add('hide');$('#issueRes').innerHTML=''};
+$('#iDays').onchange=()=>$('#iDaysN').classList.toggle('hide',$('#iDays').value!=='-1');
+$('#iPinCk').onchange=()=>{$('#iPinBox').classList.toggle('hide',!$('#iPinCk').checked);if($('#iPinCk').checked&&!$('#iPin').value)$('#iPin').value=genPin()};
+const genPin=()=>{const r=G.rnd(6);let s='';for(const b of r)s+=b%10;return s};
+$('#iPinGen').onclick=()=>$('#iPin').value=genPin();
+const baseUrl=a=>{const u=(a==='A'?CFG.uA:CFG.uL)||'';return/^https?:\/\/\S+$/i.test(u)?u.split('#')[0]:''};
+const linkOf=r=>{const b=baseUrl(r.a);return b?b+'#gnl='+r.token:''};
+const AN={L:'لایت',A:'ادمین'},AE={L:'Lite',A:'Admin'};
+const fnOf=r=>'GeoNegar-'+AE[r.a]+'-'+r.id+'.gnlic';
+const fnSafe=s=>String(s).replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,40)||'user';
+function fileText(r,pin){return['ژئونگار — بستهٔ فعال‌سازی','کاربر: '+r.n,'برنامه: '+AN[r.a],'کد دستگاه: '+r.d,'انقضا: '+(r.e?jf(r.e):'بدون انقضا'),pin||r.pinned?'قفل PIN: دارد (PIN را از مدیر بگیرید)':'قفل PIN: ندارد','','این فایل را در برنامه (ساخت حساب ← دریافت بستهٔ فعال‌سازی) انتخاب کنید.','','',r.token,''].join('\r\n')}
+const fileBlob=(r,pin)=>new Blob(['\ufeff'+fileText(r,pin)],{type:'text/plain;charset=utf-8'});
+/* ---------- نمایش نتیجه ---------- */
+function showRes(r,pin,into){
+ const link=linkOf(r),qrText=link||r.token;let m;const host=into||$('#issueRes');
+ host.innerHTML='<div class="card"><h2>لایسنس صادر شد</h2><div class="kv"><span>کاربر</span><b>'+esc(r.n)+'</b></div><div class="kv"><span>برنامه</span><span>'+AN[r.a]+'</span></div><div class="kv"><span>کد دستگاه</span><span class="code">'+esc(r.d)+'</span></div><div class="kv"><span>انقضا</span><span>'+esc(jf(r.e))+'</span></div>'
+  +(pin?'<div class="msg w">PIN این بسته را جدا از QR/لینک (مثلاً تلفنی) به کاربر بدهید:</div><div class="pin">'+esc(pin)+'</div>':(r.pinned?'<div class="msg i">این بسته با PIN قفل شده است (PIN ذخیره نمی‌شود).</div>':''))
+  +'<div class="qr"><canvas id="qrc"></canvas><div style="font-size:12px;color:var(--mu)" id="qrn"></div></div>'
+  +'<div class="row"><button class="btn sm" id="rLink">'+(link?'کپی لینک':'کپی متن بسته')+'</button><button class="btn s sm" id="rShare">ارسال…</button></div>'
+  +'<div class="row" style="margin-top:8px"><button class="btn s sm" id="rFile">دانلود فایل بسته</button><button class="btn s sm" id="rPng">دانلود تصویر QR</button></div>'
+  +(link?'<button class="btn s sm w" id="rTok" style="margin-top:8px">کپی متن بسته (بدون لینک)</button>':'')+'</div>';
+ const cv=host.querySelector('#qrc');
+ try{m=GNQR.draw(cv,qrText,{ecc:'M',scale:6,quiet:4});host.querySelector('#qrn').textContent='QR نسخهٔ '+fa(m.version)+(link?' — حاوی لینک':' — حاوی متن بسته')}
+ catch(e){host.querySelector('#qrn').textContent='QR ساخته نشد (متن طولانی است)؛ از لینک یا فایل استفاده کنید.';cv.remove()}
+ host.querySelector('#rLink').onclick=async()=>toast(await copy(link||r.token)?'کپی شد':'کپی ممکن نشد');
+ const rt=host.querySelector('#rTok');if(rt)rt.onclick=async()=>toast(await copy(r.token)?'کپی شد':'کپی ممکن نشد');
+ host.querySelector('#rFile').onclick=()=>download(fileBlob(r,pin),fnOf(r));
+ host.querySelector('#rPng').onclick=()=>{if(!cv.isConnected)return toast('QR موجود نیست');cv.toBlob(b=>b&&download(b,'GeoNegar-QR-'+r.id+'.png'))};
+ host.querySelector('#rShare').onclick=async()=>{const f=new File([fileBlob(r,pin)],fnOf(r),{type:'text/plain'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'بستهٔ فعال‌سازی ژئونگار'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.share){await navigator.share({title:'بستهٔ فعال‌سازی ژئونگار',text:link||r.token});return}}catch(e){if(e&&e.name==='AbortError')return}
+  toast('اشتراک‌گذاری در این دستگاه ممکن نیست؛ از کپی یا دانلود استفاده کنید')};
+ host.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+/* ---------- صدور یک کاربر ---------- */
+$('#iGo').onclick=async()=>{
+ const name=$('#iName').value.trim();if(!name)return msg('#iMsg','e','نام کاربر را وارد کنید.');
+ const dev=devCheck();if(!dev)return msg('#iMsg','e','کد دستگاه معتبر نیست.');
+ let days=+$('#iDays').value;if(days===-1){days=Math.floor(+$('#iDaysN').value);if(!(days>=1&&days<=3650))return msg('#iMsg','e','تعداد روز را بین ۱ تا ۳۶۵۰ وارد کنید.')}
+ let pin='';if($('#iPinCk').checked){pin=$('#iPin').value.trim();if(!/^\d{6}$/.test(pin))return msg('#iMsg','e','PIN باید دقیقاً ۶ رقم باشد.')}
+ $('#issueRes').innerHTML=''; msg('#iMsg','i','در حال صدور…');$('#iGo').disabled=true;
+ try{const o=await G.issue(PRIV,{name,app:appSel,dev,days,pin});const p=o.payload,rec={id:p.id,n:p.n,a:p.a,d:p.d,i:p.i,e:p.e,token:o.token,pinned:!!pin};
+  await logPut(rec);msg('#iMsg','','');showRes(rec,pin)}
+ catch(e){msg('#iMsg','e',e.message||'صدور ممکن نشد')}$('#iGo').disabled=false};
+/* ---------- صدور گروهی ---------- */
+$('#bRun').onclick=async()=>{
+ const lines=$('#bTxt').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.length)return msg('#bMsg','e','فهرست خالی است.');if(lines.length>300)return msg('#bMsg','e','حداکثر ۳۰۰ خط در هر بار.');
+ const days=Math.floor(+$('#bDays').value||0);if(days<0||days>3650)return msg('#bMsg','e','تعداد روز نامعتبر است.');const usePin=$('#bPinCk').checked;
+ const errs=[],ok=[],seen=new Set();
+ lines.forEach((ln,ix)=>{const parts=ln.split(/[,;\t،؛]/).map(s=>s.trim()).filter(Boolean);let dev='',nm=[];for(const p of parts){const ws=p.split(/\s+/).filter(Boolean);let hit=-1;if(!dev){const cand=[];ws.forEach((w,k)=>{if(G.normDev(w))cand.push(k)});if(cand.length)hit=cand.find(k=>ws[k].includes('-'))??cand[cand.length-1]}if(hit>=0){dev=G.normDev(ws[hit]);ws.splice(hit,1)}if(ws.length)nm.push(ws.join(' '))}
+  const name=nm.join(' ').trim();if(!dev)errs.push('خط '+fa(ix+1)+': کد دستگاه معتبر پیدا نشد');else if(!name)errs.push('خط '+fa(ix+1)+': نام خالی است');else if(seen.has(dev))errs.push('خط '+fa(ix+1)+': کد دستگاه تکراری است');else{seen.add(dev);ok.push({name,dev})}});
+ if(errs.length&&!ok.length)return msg('#bMsg','e',errs.join(' | '));
+ msg('#bMsg','i','در حال صدور…');$('#bRun').disabled=true;
+ try{const zip=new JSZip(),csv=['\ufeffنام,برنامه,کد دستگاه,انقضا,PIN,نام فایل'],used=new Set();
+  for(const u of ok){const pin=usePin?genPin():'',o=await G.issue(PRIV,{name:u.name,app:bAppSel,dev:u.dev,days,pin}),p=o.payload,rec={id:p.id,n:p.n,a:p.a,d:p.d,i:p.i,e:p.e,token:o.token,pinned:!!pin};await logPut(rec);
+   const f=fnOf(rec);zip.file(f,fileText(rec,pin));
+   csv.push([u.name,AN[bAppSel],u.dev,rec.e?jf(rec.e):'بدون انقضا',pin,f].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(','))}
+  zip.file('list.csv',csv.join('\r\n'));const blob=await zip.generateAsync({type:'blob'});
+  download(blob,'GeoNegar-Licenses-'+Date.now()+'.zip');
+  msg('#bMsg','o',fa(ok.length)+' لایسنس صادر شد و فایل ZIP دانلود شد.'+(errs.length?' موارد ردشده: '+errs.join(' | '):''));
+  $('#issueRes').innerHTML=usePin?'<div class="msg w">فایل list.csv داخل ZIP شامل PIN هر کاربر است؛ آن را فقط نزد خودتان نگه دارید و PIN را جدا از فایل‌ها به کاربران بدهید.</div>':''}
+ catch(e){msg('#bMsg','e',e.message||'صدور گروهی ممکن نشد')}$('#bRun').disabled=false};
+/* ---------- فهرست ---------- */
+const stOf=r=>r.e&&G.today()>r.e?'x':'g';
+async function renderList(){
+ const q=$('#lq').value.trim().toLowerCase(),all=(await logAll()).sort((a,b)=>b.i-a.i||(a.n<b.n?-1:1)),L=all.filter(r=>!q||r.n.toLowerCase().includes(q)||r.d.toLowerCase().includes(q.replace(/\s/g,'')));
+ $('#lList').innerHTML=L.length?L.map(r=>'<div class="it" data-id="'+esc(r.id)+'"><b>'+esc(r.n)+'</b> <span class="tag">'+AN[r.a]+'</span>'+(r.pinned?'<span class="tag">PIN</span>':'')+'<span class="tag '+stOf(r)+'">'+(stOf(r)==='x'?'منقضی':'فعال')+'</span><small class="ltr" style="direction:ltr;text-align:right">'+esc(r.d)+'</small><small>صدور: '+jf(r.i)+' — انقضا: '+jf(r.e)+'</small></div>').join(''):'<div class="msg i">'+(all.length?'موردی پیدا نشد.':'هنوز لایسنسی صادر نشده است.')+'</div>';
+ $$('#lList .it').forEach(el=>el.onclick=async()=>{const r=all.find(x=>x.id===el.dataset.id);if(!r)return;sheet('<h3>'+esc(r.n)+'</h3><div id="lsRes"></div><div class="row" style="margin-top:8px"><button class="btn d sm" id="lsDel">حذف از فهرست</button><button class="btn s sm" id="lsX">بستن</button></div><div class="msg i" style="margin-top:8px">حذف از فهرست، لایسنس را از کار نمی‌اندازد؛ لایسنس تا زمان انقضا یا تعویض کلید معتبر می‌ماند.</div>');showRes(r,'',$('#lsRes'));$('#lsX').onclick=closeSheet;$('#lsDel').onclick=async()=>{if(await ask('«'+r.n+'» از فهرست حذف شود؟','حذف','انصراف',true)){await logDel(r.id);renderList();toast('حذف شد')}}})}
+$('#lq').oninput=renderList;
+$('#lCsv').onclick=async()=>{const all=(await logAll()).sort((a,b)=>b.i-a.i);if(!all.length)return toast('فهرست خالی است');const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ download(new Blob(['\ufeff'+['نام,برنامه,کد دستگاه,تاریخ صدور,انقضا,قفل PIN'].concat(all.map(r=>[r.n,AN[r.a],r.d,jf(r.i),jf(r.e),r.pinned?'بله':'خیر'].map(q).join(','))).join('\r\n')],{type:'text/csv;charset=utf-8'}),'GeoNegar-License-List.csv')};
+/* ---------- تنظیمات ---------- */
+async function renderSet(){$('#sFp').textContent=await G.fingerprint(PUB);$('#sCnt').textContent=fa((await logAll()).length)}
+$('#sPubDl').onclick=()=>download(pubBlob(PUB),'license-public.json');
+$('#sBakDl').onclick=()=>download(bakBlob(REC),'GeoNegar-License-Key-Backup.gnlk');
+$('#uSave').onclick=async()=>{const l=$('#uL').value.trim(),a=$('#uA').value.trim();for(const u of[l,a])if(u&&!/^https?:\/\/\S+$/i.test(u))return toast('آدرس باید با https:// شروع شود');CFG.uL=l;CFG.uA=a;await kvSet('cfg',CFG);toast('ذخیره شد')};
+$('#cpGo').onclick=async()=>{const o=$('#cpOld').value,n=$('#cpNew').value;if(n.length<10)return msg('#cpMsg','e','رمز جدید باید دست‌کم ۱۰ نویسه باشد.');
+ msg('#cpMsg','i','در حال تغییر…');try{const p8=await unwrapP8(REC,o),nr=await wrapRec(REC.pub,p8,n);REC=nr;await kvSet('key',nr);$('#cpOld').value=$('#cpNew').value='';msg('#cpMsg','o','رمز تغییر کرد. اکنون فایل پشتیبان تازه بگیرید.')}catch(e){msg('#cpMsg','e','رمز فعلی نادرست است.')}};
+$('#sReset').onclick=async()=>{if(!await ask('کلید امضا و فهرست لایسنس‌ها برای همیشه از این دستگاه پاک می‌شود. بدون فایل پشتیبان قابل بازگشت نیست. ادامه می‌دهید؟','ادامه','انصراف',true))return;
+ sheet('<h3>تأیید نهایی</h3><p>برای تأیید، کلمهٔ «حذف» را بنویسید.</p><input type="text" id="rz"><div class="row" style="margin-top:10px"><button class="btn d" id="rzY">پاک کن</button><button class="btn s" id="rzN">انصراف</button></div>');
+ $('#rzN').onclick=closeSheet;$('#rzY').onclick=async()=>{if($('#rz').value.trim()!=='حذف')return toast('کلمه درست نیست');await clearAll();try{localStorage.removeItem('gnl_f')}catch(e){}PRIV=null;REC=null;PUB=null;closeSheet();view('setup');toast('همه چیز پاک شد')}};
+/* ---------- شروع ---------- */
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();
+window.__gnl={get priv(){return !!PRIV}};
+</script>
+</body>
+</html>
