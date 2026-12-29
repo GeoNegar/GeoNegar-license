@@ -119,12 +119,14 @@ video{width:100%;border-radius:14px;background:#000;max-height:60vh}
    <div id="pBatch" class="card hide">
     <h2>صدور گروهی</h2>
     <div class="msg i">هر خط یک کاربر: <span class="code">نام ، کد دستگاه</span> — مثال: <span class="code">علی رضایی, K7M2P-9XQ4D</span></div>
+    <div class="row" style="margin-bottom:8px"><button class="btn s sm" id="bLoad">بارگذاری فایل اکسل / CSV</button><button class="btn s sm" id="bSample">دانلود فایل نمونه</button></div><input type="file" id="bFile" accept=".xlsx,.csv,.txt,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hide">
+    <div class="msg i" style="margin-top:0">فایل اکسل با دو ستون: ستون اول <b>نام کاربری</b>، ستون دوم <b>کد دستگاه</b> (ردیف اول عنوان است). بعد از بارگذاری، فهرست زیر پر می‌شود و می‌توانید آن را ویرایش کنید.</div>
     <textarea id="bTxt" placeholder="نام، کد دستگاه"></textarea>
     <label>برنامه</label><div class="seg" id="bApp"><button data-a="L" class="on">لایت</button><button data-a="A">ادمین (کامل)</button></div>
     <label>مدت اعتبار (روز؛ ۰ = بدون انقضا)</label><input type="number" id="bDays" value="0" min="0" max="3650">
     <div class="chk"><input type="checkbox" id="bPinCk"><label for="bPinCk" style="margin:0;color:var(--tx)">برای هر نفر PIN تصادفی بساز</label></div>
     <div id="bMsg"></div>
-    <button class="btn w" id="bRun" style="margin-top:10px">صدور و ساخت فایل ZIP</button>
+    <button class="btn w" id="bRun" style="margin-top:10px">صدور و ساخت فایل گروهی (ZIP + اکسل)</button>
    </div>
    <div id="issueRes"></div>
   </section>
@@ -156,7 +158,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:60vh}
     <div class="msg w" style="margin-top:8px">بعد از تغییر رمز، یک فایل پشتیبان تازه بگیرید؛ پشتیبان قبلی با رمز قدیمی باز می‌شود.</div>
    </div>
    <div class="card"><h2>دربارهٔ برنامه</h2>
-    <div class="kv"><span>نسخه</span><span>01.00.01</span></div>
+    <div class="kv"><span>نسخه</span><span>01.00.02</span></div>
     <div class="msg i">این برنامه هیچ اتصال شبکه‌ای ندارد و هیچ داده‌ای ارسال نمی‌کند. کلید و فهرست فقط روی همین دستگاه می‌مانند.</div>
     <button class="btn d w" id="sReset" style="margin-top:8px">پاک کردن همهٔ داده‌ها</button>
    </div>
@@ -326,7 +328,7 @@ const GNLIC=(()=>{
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const te=new TextEncoder(),td=new TextDecoder(),G=GNLIC,VER='01.00.01';
+const te=new TextEncoder(),td=new TextDecoder(),G=GNLIC,VER='01.00.02';
 const FA='۰۱۲۳۴۵۶۷۸۹',fa=s=>String(s).replace(/\d/g,d=>FA[d]);
 let PRIV=null,PUB=null,REC=null,CFG={uL:'',uA:''},hiddenAt=0;
 /* ---------- پیام و کادرها ---------- */
@@ -344,8 +346,8 @@ function g2j(gy,gm,gd){const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];le
  if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30),jd=1+(days<186?days%31:(days-186)%30);return[jy,jm,jd]}
 function jf(day){if(!day)return'بدون انقضا';const d=new Date(day*86400000),j=g2j(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());return fa(j[0]+'/'+String(j[1]).padStart(2,'0')+'/'+String(j[2]).padStart(2,'0'))}
 /* ---------- پایگاه‌داده ---------- */
-let _db;const db=()=>_db||(_db=new Promise((ok,er)=>{const r=indexedDB.open('gnlic',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('log',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)}));
-const tx=async(s,m,f)=>{const d=await db();return new Promise((ok,er)=>{const t=d.transaction(s,m),o=t.objectStore(s),q=f(o);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>er(t.error)})};
+let _db;const db=()=>_db||(_db=new Promise((ok,er)=>{const r=indexedDB.open('gnlic',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('log',{keyPath:'id'})};r.onsuccess=()=>{const d=r.result;d.onclose=()=>{_db=null};d.onversionchange=()=>{d.close();_db=null};ok(d)};r.onerror=()=>{_db=null;er(r.error)}}));
+const tx=async(s,m,f,again)=>{try{const d=await db();return await new Promise((ok,er)=>{const t=d.transaction(s,m),o=t.objectStore(s),q=f(o);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>er(t.error);t.onabort=()=>er(t.error||new Error('abort'))})}catch(e){if(!again&&e&&(e.name==='InvalidStateError'||/clos/i.test(e.message||''))){_db=null;return tx(s,m,f,true)}throw e}};
 const kvGet=k=>tx('kv','readonly',o=>o.get(k)),kvSet=(k,v)=>tx('kv','readwrite',o=>o.put(v,k)),logAll=()=>tx('log','readonly',o=>o.getAll()),logPut=v=>tx('log','readwrite',o=>o.put(v)),logDel=id=>tx('log','readwrite',o=>o.delete(id));
 const clearAll=async()=>{await tx('kv','readwrite',o=>o.clear());await tx('log','readwrite',o=>o.clear())};
 /* ---------- کلید ---------- */
@@ -470,6 +472,52 @@ $('#iGo').onclick=async()=>{
  try{const o=await G.issue(PRIV,{name,app:appSel,dev,days,pin});const p=o.payload,rec={id:p.id,n:p.n,a:p.a,d:p.d,i:p.i,e:p.e,token:o.token,pinned:!!pin};
   await logPut(rec);msg('#iMsg','','');showRes(rec,pin)}
  catch(e){msg('#iMsg','e',e.message||'صدور ممکن نشد')}$('#iGo').disabled=false};
+
+/* ---------- اکسل: خواندن و نوشتن (بدون کتابخانهٔ اضافه) ---------- */
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+const colL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+async function xlsxBlob(rows,widths){
+ const z=new JSZip();
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+ z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets></workbook>');
+ z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+ z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+ let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><cols>'+(widths||[]).map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>';
+ rows.forEach((r,ri)=>{x+='<row r="'+(ri+1)+'">'+r.map((v,ci)=>'<c r="'+colL(ci)+(ri+1)+'" t="inlineStr" s="'+(ri===0?1:2)+'"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>').join('')+'</row>'});
+ z.file('xl/worksheets/sheet1.xml',x+'</sheetData></worksheet>');
+ return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+async function xlsxRows(buf){
+ const z=await JSZip.loadAsync(buf);let ss=[];
+ const sf=z.file('xl/sharedStrings.xml');
+ if(sf){const d=new DOMParser().parseFromString(await sf.async('string'),'application/xml');ss=[...d.getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join(''))}
+ const names=Object.keys(z.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>(+a.match(/\d+/)[0])-(+b.match(/\d+/)[0]));
+ if(!names.length)throw new Error('برگهٔ اکسل پیدا نشد');
+ const d=new DOMParser().parseFromString(await z.file(names[0]).async('string'),'application/xml'),rows=[];
+ for(const r of d.getElementsByTagName('row')){const row=[];for(const c of r.getElementsByTagName('c')){
+   const ref=c.getAttribute('r')||'',m=/^([A-Z]+)/.exec(ref);let ci=0;if(m)for(const ch of m[1])ci=ci*26+(ch.charCodeAt(0)-64);ci=Math.max(0,ci-1);
+   const ty=c.getAttribute('t');let v='';
+   if(ty==='s'){const vv=c.getElementsByTagName('v')[0];v=vv?ss[+vv.textContent]||'':''}
+   else if(ty==='inlineStr'){v=[...c.getElementsByTagName('t')].map(t=>t.textContent).join('')}
+   else{const vv=c.getElementsByTagName('v')[0];v=vv?vv.textContent:''}
+   row[ci]=String(v).trim()}
+  rows.push(row)}
+ return rows}
+function rowsToLines(rows){
+ const out=[];let skipped=0;
+ rows.forEach((r,i)=>{const a=(r[0]||'').trim(),b=(r[1]||'').trim();if(!a&&!b)return;
+  if(i===0&&!G.normDev(b)&&!G.normDev(a))return; /* ردیف عنوان */
+  if(G.normDev(b)||!G.normDev(a))out.push(a+', '+b);else out.push(b+', '+a)});
+ return out}
+$('#bSample').onclick=async()=>download(await xlsxBlob([['نام کاربری','کد دستگاه'],['علی رضایی','K7M2P-9XQ4D'],['مریم کریمی','H4T8N-2WZ6C']],[28,24]),'GeoNegar-Users-Sample.xlsx');
+$('#bLoad').onclick=()=>{$('#bFile').value='';$('#bFile').click()};
+$('#bFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6)return msg('#bMsg','e','حجم فایل زیاد است (حداکثر ۲ مگابایت).');
+ try{let rows;if(/\.xlsx$/i.test(f.name)||f.type.includes('spreadsheetml'))rows=await xlsxRows(await f.arrayBuffer());
+  else rows=(await f.text()).replace(/^\ufeff/,'').split(/\r?\n/).map(l=>l.split(/[,;\t،؛]/).map(s=>s.trim()));
+  const lines=rowsToLines(rows);if(!lines.length)return msg('#bMsg','e','ردیفی پیدا نشد. ستون اول نام کاربری و ستون دوم کد دستگاه باشد.');
+  $('#bTxt').value=lines.join('\n');msg('#bMsg','o',fa(lines.length)+' ردیف بارگذاری شد؛ بررسی کنید و «صدور» را بزنید.')}
+ catch(x){msg('#bMsg','e','خواندن فایل ممکن نشد: '+(x.message||'فایل معتبر نیست'))}};
 /* ---------- صدور گروهی ---------- */
 $('#bRun').onclick=async()=>{
  const lines=$('#bTxt').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.length)return msg('#bMsg','e','فهرست خالی است.');if(lines.length>300)return msg('#bMsg','e','حداکثر ۳۰۰ خط در هر بار.');
@@ -479,14 +527,17 @@ $('#bRun').onclick=async()=>{
   const name=nm.join(' ').trim();if(!dev)errs.push('خط '+fa(ix+1)+': کد دستگاه معتبر پیدا نشد');else if(!name)errs.push('خط '+fa(ix+1)+': نام خالی است');else if(seen.has(dev))errs.push('خط '+fa(ix+1)+': کد دستگاه تکراری است');else{seen.add(dev);ok.push({name,dev})}});
  if(errs.length&&!ok.length)return msg('#bMsg','e',errs.join(' | '));
  msg('#bMsg','i','در حال صدور…');$('#bRun').disabled=true;
- try{const zip=new JSZip(),csv=['\ufeffنام,برنامه,کد دستگاه,انقضا,PIN,نام فایل'],used=new Set();
+ try{const zip=new JSZip(),csv=['\ufeffنام,برنامه,کد دستگاه,انقضا,PIN,نام فایل'],recs=[];
   for(const u of ok){const pin=usePin?genPin():'',o=await G.issue(PRIV,{name:u.name,app:bAppSel,dev:u.dev,days,pin}),p=o.payload,rec={id:p.id,n:p.n,a:p.a,d:p.d,i:p.i,e:p.e,token:o.token,pinned:!!pin};await logPut(rec);
-   const f=fnOf(rec);zip.file(f,fileText(rec,pin));
+   const f=fnOf(rec);zip.file(f,fileText(rec,pin));recs.push(Object.assign({},rec,{pin,f}));
    csv.push([u.name,AN[bAppSel],u.dev,rec.e?jf(rec.e):'بدون انقضا',pin,f].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(','))}
-  zip.file('list.csv',csv.join('\r\n'));const blob=await zip.generateAsync({type:'blob'});
-  download(blob,'GeoNegar-Licenses-'+Date.now()+'.zip');
-  msg('#bMsg','o',fa(ok.length)+' لایسنس صادر شد و فایل ZIP دانلود شد.'+(errs.length?' موارد ردشده: '+errs.join(' | '):''));
-  $('#issueRes').innerHTML=usePin?'<div class="msg w">فایل list.csv داخل ZIP شامل PIN هر کاربر است؛ آن را فقط نزد خودتان نگه دارید و PIN را جدا از فایل‌ها به کاربران بدهید.</div>':''}
+  const xr=[['نام کاربری','برنامه','کد دستگاه','انقضا','PIN','نام فایل','لینک/متن بسته']].concat(recs.map(q=>[q.n,AN[q.a],q.d,q.e?jf(q.e):'بدون انقضا',q.pin,q.f,linkOf(q)||q.token]));
+  const xb=await xlsxBlob(xr,[26,10,16,14,10,32,60]);zip.file('licenses-result.xlsx',xb);
+  zip.file('list.csv',csv.join('\r\n'));const blob=await zip.generateAsync({type:'blob'}),zn='GeoNegar-Licenses-'+Date.now()+'.zip';
+  download(blob,zn);
+  msg('#bMsg','o',fa(ok.length)+' لایسنس صادر شد و فایل ZIP (شامل فایل هر کاربر و اکسل نتیجه) دانلود شد.'+(errs.length?' موارد ردشده: '+errs.join(' | '):''));
+  $('#issueRes').innerHTML=(usePin?'<div class="msg w">اکسل نتیجه و list.csv شامل PIN هر کاربرند؛ فقط نزد خودتان نگه دارید و PIN را جدا از فایل‌ها به کاربران بدهید.</div>':'')+'<div class="row"><button class="btn s sm" id="bZ">دانلود دوبارهٔ ZIP</button><button class="btn s sm" id="bX">دانلود اکسل نتیجه</button></div>';
+  $('#bZ').onclick=()=>download(blob,zn);$('#bX').onclick=()=>download(xb,'GeoNegar-Licenses-Result.xlsx')}
  catch(e){msg('#bMsg','e',e.message||'صدور گروهی ممکن نشد')}$('#bRun').disabled=false};
 /* ---------- فهرست ---------- */
 const stOf=r=>r.e&&G.today()>r.e?'x':'g';
