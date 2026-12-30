@@ -45,6 +45,7 @@ nav svg{width:22px;height:22px}
 .pin{font-size:26px;font-weight:800;letter-spacing:6px;color:var(--p2);text-align:center;direction:ltr}
 .it{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff;cursor:pointer}
 .it b{font-size:15px}.it small{color:var(--mu);display:block}
+.hlp summary{font-weight:700;cursor:pointer;padding:4px 0}.hlp ol,.hlp ul{padding-inline-start:20px;margin:8px 0;line-height:2}.hlp p{line-height:2;margin:6px 0}
 .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;background:var(--pl);color:var(--p2);margin-inline-start:4px}.tag.x{background:#fee2e2;color:var(--er)}.tag.g{background:#dcfce7;color:var(--ok)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#1e1b2e;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;max-width:90%;font-size:13px;opacity:0;transition:.25s;pointer-events:none;text-align:center}
 #toast.on{opacity:1}
@@ -74,7 +75,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:60vh}
   <div id="sMsg"></div>
   <button class="btn w" id="sGo" style="margin-top:10px">ساخت کلید</button>
  </div>
- <button class="btn s w" id="sRestore">بازیابی از فایل پشتیبان (‎.gnlk‎)</button>
+ <button class="btn s w" id="sRestore">قبلاً کلید ساخته‌ام؛ بازیابی از فایل پشتیبان (‎.gnlk‎)</button>
 </div>
 
 <!-- ============ قفل ============ -->
@@ -86,7 +87,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:60vh}
   <div id="lMsg"></div>
   <button class="btn w" id="lGo" style="margin-top:10px">ورود</button>
  </div>
- <button class="btn s w" id="lRestore">بازیابی از فایل پشتیبان</button>
+ <details style="margin-top:14px;text-align:center"><summary style="font-size:12px;color:var(--mu);cursor:pointer">کلید این دستگاه پاک شده یا گوشی عوض شده؟</summary><p class="s" style="margin:8px 0">فایل پشتیبان فقط برای همین حالت است؛ در استفادهٔ روزمره فقط رمز مدیر کافی است.</p><button class="btn s w" id="lRestore">بازیابی از فایل پشتیبان</button></details>
 </div>
 
 <!-- ============ برنامه ============ -->
@@ -138,16 +139,67 @@ video{width:100%;border-radius:14px;background:#000;max-height:60vh}
   </section>
 
   <!-- تنظیمات -->
+  <section id="t-help" class="hide">
+   <div class="card"><h2>راهنمای کامل کار با لایسنس</h2>
+    <div class="msg i">لایسنس یعنی «اجازهٔ ساخت حساب» برای یک کاربر روی یک گوشی مشخص. هر کاربر یک بستهٔ فعال‌سازی می‌گیرد که فقط روی گوشی خودش و در همان برنامه (لایت یا ادمین) کار می‌کند. مراحل برای لایت و ادمین یکی است؛ فقط در صدور، «برنامه» را انتخاب می‌کنید.</div>
+   </div>
+   <div class="card hlp"><details open><summary>۰) یک‌بار برای همیشه: کلید و فایل‌های برنامه‌ها</summary>
+    <ol><li>همین برنامه را باز کنید، رمز مدیر بسازید (حداقل ۱۰ نویسه). کلید امضا و «کلید ریشه» ساخته می‌شوند و یک فایل پشتیبان (<span class="code">.gnlk</span>) دانلود می‌شود؛ آن را جای امن نگه دارید.</li>
+    <li>در «تنظیمات» دو فایل بگیرید: <span class="code">license-root.json</span> (کلید ریشه) و <span class="code">license-keys.gnk</span> (بستهٔ کلید).</li>
+    <li>این دو فایل را کنار <span class="code">index.html</span> برنامهٔ لایت و ادمین بگذارید (APK: داخل پوشهٔ <span class="code">app</span>) و برنامه‌ها را منتشر کنید. این کار فقط یک بار لازم است.</li></ol>
+    <p>چرا؟ برنامه‌ها با همین دو فایل می‌فهمند لایسنس‌ها را چه کسی امضا کرده است. اگر روزی کلید امضا عوض شود، فقط فایل <span class="code">license-keys.gnk</span> تازه می‌شود و APK دوباره ساخته نمی‌شود.</p></details></div>
+   <div class="card hlp"><details><summary>۱) گرفتن کد دستگاه از کاربر</summary>
+    <ol><li>کاربر برنامه (لایت یا ادمین) را نصب/باز می‌کند و در صفحهٔ «ثبت‌نام» (مرحلهٔ ۱ از ۳) می‌بیند: «کد دستگاه شما: XXXXX-XXXXX».</li>
+    <li>با «دریافت و تأیید لایسنس» کد و QR دستگاه هم دیده می‌شود. کاربر کد را کپی/ارسال می‌کند (دکمهٔ «ارسال کد…»)، یا شما QR او را اسکن می‌کنید.</li>
+    <li>نکته: کد به همان نصب برنامه بسته است. اگر کاربر داده‌ی برنامه را پاک کند یا نصب دوباره کند، کد عوض می‌شود و لایسنس جدید می‌خواهد.</li></ol></details></div>
+   <div class="card hlp"><details><summary>۲) ساخت لایسنس (تب «صدور»)</summary>
+    <p><b>یک کاربر:</b> نام کاربر را بنویسید (همین نام در برنامه «نام کاربری» او می‌شود و قفل است) ← برنامه را انتخاب کنید: «لایت» یا «ادمین» ← کد دستگاه را بنویسید، یا «اسکن QR دستگاه» / «انتخاب تصویر QR» ← مدت اعتبار ← (اختیاری) PIN ← «صدور لایسنس».</p>
+    <p><b>گروهی:</b> تب «فهرست کاربران». هر خط یک کاربر: <span class="code">نام ، کد دستگاه</span>. یا «بارگذاری فایل اکسل/CSV» با دو ستون: ستون اول «نام کاربری»، ستون دوم «کد دستگاه» (نمونه را از «دانلود فایل نمونه» بگیرید). در پایان یک ZIP می‌گیرید: برای هر کاربر یک فایل <span class="code">.gnlic</span> + اکسل نتیجه + فهرست.</p>
+    <p>اگر کدی تکراری یا نامعتبر باشد، همان خط رد و علتش گفته می‌شود.</p></details></div>
+   <div class="card hlp"><details><summary>۳) رساندن لایسنس به کاربر</summary>
+    <ul><li><b>QR:</b> کاربر در برنامه «اسکن QR» را می‌زند و صفحهٔ شما را اسکن می‌کند (بهترین راه برای حضوری).</li>
+    <li><b>فایل:</b> فایل <span class="code">.gnlic</span> را با پیام‌رسان بفرستید؛ کاربر در برنامه «انتخاب فایل» را می‌زند.</li>
+    <li><b>متن/لینک:</b> متن بسته را بفرستید تا کاربر در کادر بچسباند. اگر «آدرس برنامه» در تنظیمات پر باشد، لینکی ساخته می‌شود که با یک ضربه برنامه را باز و لایسنس را ثبت می‌کند.</li>
+    <li><b>PIN:</b> اگر PIN گذاشتید، آن را جدا (مثلاً تلفنی) به کاربر بدهید؛ کاربر هنگام ثبت لایسنس آن را وارد می‌کند.</li></ul></details></div>
+   <div class="card hlp"><details><summary>۴) ثبت‌نام کاربر در گوشی (چه می‌بیند)</summary>
+    <ol><li><b>مرحلهٔ ۱ از ۳ — تأیید لایسنس:</b> «دریافت و تأیید لایسنس» ← اسکن QR / فایل / متن ← «لایسنس معتبر است».</li>
+    <li><b>مرحلهٔ ۲ از ۳ — ساخت حساب:</b> نام کاربری خودکار و قفل است؛ کاربر فقط رمز عبور می‌سازد.</li>
+    <li><b>مرحلهٔ ۳ از ۳ — کد بازیابی:</b> کد را ذخیره می‌کند (برای فراموشی رمز) و وارد برنامه می‌شود.</li></ol>
+    <p>گزینهٔ «کد مدیر دارم (روش اضطراری)» فقط وقتی است که لایسنس در دسترس نیست؛ کد مدیر را فقط خود شما دارید.</p></details></div>
+   <div class="card hlp"><details><summary>۵) نمونهٔ کامل</summary>
+    <ol><li>علی رضایی برنامهٔ لایت را باز می‌کند و کد <span class="code">K7M2P-9XQ4D</span> را برایتان می‌فرستد.</li>
+    <li>شما در «صدور»: نام «علی رضایی» ← لایت ← کد ← ۹۰ روز ← «صدور».</li>
+    <li>QR نمایش داده می‌شود؛ علی در برنامه «اسکن QR» را می‌زند، لایسنس تأیید می‌شود.</li>
+    <li>علی رمز می‌سازد، کد بازیابی را ذخیره می‌کند و وارد می‌شود.</li></ol></details></div>
+   <div class="card hlp"><details><summary>۶) عوض کردن کلید و پشتیبان</summary>
+    <ul><li><b>کلید جدید:</b> تنظیمات ← «ساخت کلید امضای جدید». کلیدهای قبلی می‌مانند و لایسنس‌های قبلی معتبر می‌مانند. فایل <span class="code">license-keys.gnk</span> تازه را جایگزین فایل مخزن کنید (یا کاربران در پنجرهٔ لایسنس، «به‌روزرسانی کلید لایسنس» را بزنند).</li>
+    <li><b>پشتیبان:</b> بعد از هر تغییر، «فایل پشتیبان» بگیرید. روی گوشی جدید: صفحهٔ ساخت کلید ← «بازیابی از فایل پشتیبان».</li>
+    <li>رمز مدیر قابل بازیابی نیست؛ فراموشی آن یعنی فقط با فایل پشتیبان و رمز همان زمان می‌توان ادامه داد.</li></ul></details></div>
+   <div class="card hlp"><details><summary>۷) خطاهای رایج</summary>
+    <ul><li><b>«امضای بسته معتبر نیست / مغایرت کلید»:</b> لایسنس با کلیدی ساخته شده که برنامهٔ کاربر نمی‌شناسد. بستهٔ کلید تازه را به برنامه بدهید (بند ۶).</li>
+    <li><b>«این بسته برای دستگاه دیگری است»:</b> کد دستگاه اشتباه وارد شده یا کاربر برنامه را دوباره نصب کرده. کد تازه بگیرید.</li>
+    <li><b>«این بسته برای برنامهٔ دیگری است»:</b> لایت/ادمین اشتباه انتخاب شده.</li>
+    <li><b>«منقضی شده»:</b> لایسنس تازه صادر کنید. انقضا با ساعت گوشی بررسی می‌شود.</li></ul>
+    <p>محدودیت: لایسنس لغو لحظه‌ای ندارد؛ برای قطع دسترسی، لایسنس را تمدید نکنید.</p></details></div>
+  </section>
   <section id="t-set" class="hide">
    <div class="card"><h2>کلید امضا</h2>
     <div class="kv"><span>اثر انگشت کلید عمومی</span><span class="code" id="sFp"></span></div>
     <div class="kv"><span>تعداد لایسنس صادرشده</span><span id="sCnt"></span></div>
     <div class="row" style="margin-top:10px"><button class="btn s sm" id="sPubDl">کلید عمومی</button><button class="btn s sm" id="sBakDl">فایل پشتیبان</button></div>
-    <div class="msg i" style="margin-top:10px">کلید عمومی را با ابزار <span class="code">set-lic-pub.js</span> داخل برنامهٔ لایت/ادمین قرار می‌دهند. فقط لایسنس‌هایی پذیرفته می‌شوند که با همین کلید امضا شده باشند.</div>
+    <div class="msg i" style="margin-top:10px">فایل «کلید عمومی» (<span class="code">license-public.json</span>) را فقط یک بار کنار <span class="code">index.html</span> برنامهٔ لایت و ادمین در مخزن بگذارید؛ برنامه‌ها خودشان آن را می‌خوانند و ساخت دوبارهٔ برنامه لازم نیست (APK: داخل پوشهٔ app و ساخت دوباره). اگر کلید را عوض کنید، کلیدهای قبلی خودکار در همین فایل می‌مانند تا لایسنس‌های قبلی معتبر بمانند.</div>
    </div>
-   <div class="card"><h2>آدرس برنامه‌ها (برای ساخت لینک)</h2>
+   <div class="card"><h2>بستهٔ کلید (تغییر کلید بدون ساخت دوبارهٔ APK)</h2>
+    <div class="kv"><span>اثر انگشت کلید ریشه</span><span class="code" id="rFp"></span></div>
+    <div class="kv"><span>شمارهٔ بستهٔ کلید</span><span id="rSeq"></span></div>
+    <div class="row" style="margin-top:10px"><button class="btn s sm" id="rKeys">بستهٔ کلید</button><button class="btn s sm" id="rRootDl">کلید ریشه</button></div>
+    <button class="btn s w" id="rRotate" style="margin-top:8px">ساخت کلید امضای جدید</button>
+    <div class="msg i" style="margin-top:10px"><b>کلید ریشه</b> را یک بار (<span class="code">license-root.json</span>) در بستهٔ برنامه‌ها بگذارید و دیگر عوض نمی‌شود. هر بار کلید امضا عوض شد، «بستهٔ کلید» (<span class="code">license-keys.gnk</span>) را در مخزن بگذارید یا در تنظیماتِ دریافت لایسنس برنامه وارد کنید. برنامه فقط بسته‌ای را می‌پذیرد که با کلید ریشهٔ خودش امضا شده باشد.</div>
+   </div>
+   <div class="card"><h2>آدرس‌ها (اختیاری)</h2><div class="msg i">آدرس برنامه‌ها فقط برای ساخت «لینک فعال‌سازی» لازم است: لینک = <span class="code">آدرس برنامه + #gnl=بسته</span>؛ کاربر روی لینک می‌زند، برنامه باز می‌شود و لایسنس خودکار ثبت می‌شود. اگر آدرس را نگذارید، همچنان «QR»، «فایل» و «متن بسته» ساخته می‌شود و همه‌چیز کار می‌کند؛ فقط لینک نخواهید داشت (برای APK لینک بی‌فایده است و QR/فایل بهتر است).</div>
     <label>آدرس برنامهٔ لایت</label><input type="text" id="uL" class="ltr" placeholder="https://…/index.html">
     <label>آدرس برنامهٔ ادمین</label><input type="text" id="uA" class="ltr" placeholder="https://…/index.html">
+    <label>آدرس فایل بستهٔ کلید (license-keys.gnk) برای به‌روزرسانی خودکار برنامه‌ها</label><input type="text" id="uK" class="ltr" placeholder="https://…/license-keys.gnk">
     <div class="msg i">اگر آدرس را نگذارید، فقط متن بسته، فایل و QR ساخته می‌شود (برای برنامه‌ای که با لینک باز نمی‌شود). لینک و QR هر دو شامل نام و کد دستگاه کاربرند؛ جز برای خود کاربر نفرستید.</div>
     <button class="btn s w" id="uSave">ذخیره</button>
    </div>
@@ -158,7 +210,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:60vh}
     <div class="msg w" style="margin-top:8px">بعد از تغییر رمز، یک فایل پشتیبان تازه بگیرید؛ پشتیبان قبلی با رمز قدیمی باز می‌شود.</div>
    </div>
    <div class="card"><h2>دربارهٔ برنامه</h2>
-    <div class="kv"><span>نسخه</span><span>01.00.02</span></div>
+    <div class="kv"><span>نسخه</span><span>01.00.05</span></div>
     <div class="msg i">این برنامه هیچ اتصال شبکه‌ای ندارد و هیچ داده‌ای ارسال نمی‌کند. کلید و فهرست فقط روی همین دستگاه می‌مانند.</div>
     <button class="btn d w" id="sReset" style="margin-top:8px">پاک کردن همهٔ داده‌ها</button>
    </div>
@@ -168,6 +220,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:60vh}
   <button data-t="issue" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>صدور</button>
   <button data-t="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>فهرست</button>
   <button data-t="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>تنظیمات</button>
+  <button data-t="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>راهنما</button>
  </nav>
 </div>
 
@@ -319,7 +372,30 @@ const GNLIC=(()=>{
  const MSG={format:'بستهٔ فعال‌سازی معتبر نیست.',pin:'PIN نادرست است یا وارد نشده است.',sig:'امضای بسته معتبر نیست (بسته دستکاری شده یا از مدیر دیگری است).',app:'این بسته برای برنامهٔ دیگری صادر شده است.',dev:'این بسته برای دستگاه دیگری صادر شده است.',exp:'مهلت این بسته تمام شده است.',ok:'بستهٔ فعال‌سازی معتبر است.'};
  /* اثر انگشت کلید عمومی (برای مقایسهٔ چشمی) */
  async function fingerprint(pub){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(pub.x+'.'+pub.y)));return Array.from(h.slice(0,8)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase().replace(/(.{4})/g,'$1-').slice(0,-1)}
- return{b64u,ub,rnd,randCode,newDevCode,normDev,today,issue,extract,needsPin,open,MSG,fingerprint,AL};
+ /* ---- بستهٔ کلیدها (امضاشده با «کلید ریشه») ----
+    GNK1.<payload>.<امضا>   payload: {t:'GNK',v:1,seq,iat,keys:[{x,y}…]}
+    برنامه فقط بسته‌ای را می‌پذیرد که با کلید ریشهٔ خودش امضا شده باشد و seq آن از بستهٔ فعلی کمتر نباشد. */
+ const extractK=t=>{const m=String(t||'').match(/GNK1\.[A-Za-z0-9_\-.]+/);return m?m[0].replace(/\.+$/,''):''};
+ const cleanKey=j=>({kty:'EC',crv:'P-256',x:j.x,y:j.y});
+ const okKey=j=>!!j&&j.kty==='EC'&&j.crv==='P-256'&&typeof j.x==='string'&&typeof j.y==='string'&&!j.d&&j.x.length<=64&&j.y.length<=64;
+ async function signKeys(rootPriv,keys,seq){
+  const ks=keys.filter(okKey).map(k=>({x:k.x,y:k.y}));if(!ks.length)throw new Error('کلیدی برای بسته نیست');
+  const p={t:'GNK',v:1,seq:seq|0,iat:today(),keys:ks.slice(0,8)};const pb=te.encode(JSON.stringify(p));
+  const sg=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},rootPriv,pb));return{token:'GNK1.'+b64u(pb)+'.'+b64u(sg),payload:p}}
+ /* خروجی: {ok,reason,payload,tok}  reason ∈ format|noroot|sig|old|empty|ok */
+ async function openKeys(text,rootPub,minSeq){
+  const tok=extractK(text);if(!tok)return{ok:false,reason:'format'};
+  if(!okKey(rootPub))return{ok:false,reason:'noroot'};
+  try{const m=/^GNK1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(tok);if(!m)return{ok:false,reason:'format'};
+   const pb=ub(m[1]),sg=ub(m[2]);if(sg.length!==64||pb.length>4000)return{ok:false,reason:'format'};
+   const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:rootPub.x,y:rootPub.y,ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+   if(!(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sg,pb)))return{ok:false,reason:'sig'};
+   const p=JSON.parse(td.decode(pb));if(p.t!=='GNK'||p.v!==1||!Array.isArray(p.keys)||typeof p.seq!=='number')return{ok:false,reason:'format'};
+   const ks=p.keys.map(k=>k&&{kty:'EC',crv:'P-256',x:k.x,y:k.y}).filter(okKey).slice(0,8).map(cleanKey);if(!ks.length)return{ok:false,reason:'empty'};
+   if(minSeq&&p.seq<minSeq)return{ok:false,reason:'old',payload:p};
+   return{ok:true,reason:'ok',payload:Object.assign({},p,{keys:ks}),tok}}catch(e){return{ok:false,reason:'format'}}}
+ const MSGK={format:'فایل/متن کلید معتبر نیست.',noroot:'کلید ریشه در این برنامه تعیین نشده است؛ فایل license-root.json را در بستهٔ برنامه بگذارید.',sig:'⛔ مغایرت کلید: این بسته با کلید ریشهٔ این برنامه امضا نشده است (کلید دیگر یا دستکاری‌شده) و رد شد.',old:'این بستهٔ کلید قدیمی‌تر از بستهٔ فعلی برنامه است و رد شد.',empty:'بسته کلیدی ندارد.'};
+ return{b64u,ub,rnd,randCode,newDevCode,normDev,today,issue,extract,needsPin,open,MSG,fingerprint,AL,extractK,okKey,cleanKey,signKeys,openKeys,MSGK};
 })();
 
 
@@ -328,9 +404,9 @@ const GNLIC=(()=>{
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const te=new TextEncoder(),td=new TextDecoder(),G=GNLIC,VER='01.00.02';
+const te=new TextEncoder(),td=new TextDecoder(),G=GNLIC,VER='01.00.05';
 const FA='۰۱۲۳۴۵۶۷۸۹',fa=s=>String(s).replace(/\d/g,d=>FA[d]);
-let PRIV=null,PUB=null,REC=null,CFG={uL:'',uA:''},hiddenAt=0;
+let PRIV=null,PUB=null,REC=null,CFG={uL:'',uA:'',uK:''},hiddenAt=0;
 /* ---------- پیام و کادرها ---------- */
 let tt;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||2600)}
 const msg=(el,type,t)=>{$(el).innerHTML=t?'<div class="msg '+type+'">'+esc(t)+'</div>':''};
@@ -362,18 +438,31 @@ async function wrapRec(pub,p8,pw){const salt=G.rnd(16),iv=G.rnd(12),k=await kdf(
 async function unwrapP8(rec,pw){const k=await kdf(pw,G.ub(rec.salt),rec.it||IT);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:G.ub(rec.iv)},k,G.ub(rec.ct)))}
 async function unlockRec(rec,pw){const p8=await unwrapP8(rec,pw);return crypto.subtle.importKey('pkcs8',p8,{name:'ECDSA',namedCurve:'P-256'},false,['sign'])}
 const recOk=r=>r&&r.v===1&&r.pub&&r.pub.x&&r.pub.y&&r.salt&&r.iv&&r.ct&&typeof r.it==='number'&&r.it>=100000&&r.it<=5000000;
-const bakBlob=rec=>new Blob([JSON.stringify({gnlk:1,rec})],{type:'application/json'});
-const pubBlob=pub=>new Blob([JSON.stringify({kty:'EC',crv:'P-256',x:pub.x,y:pub.y})],{type:'application/json'});
+let RROOT=null,ROOTPRIV=null;
+const bakBlob=async rec=>new Blob([JSON.stringify({gnlk:1,rec,root:RROOT,olds:await oldPubs(),bundle:await kvGet('bundle')})],{type:'application/json'});
+const cp1=p=>({kty:'EC',crv:'P-256',x:p.x,y:p.y});
+const pubBlob=(pub,olds)=>{const o=(olds||[]).filter(k=>k.x!==pub.x||k.y!==pub.y);return new Blob([JSON.stringify(o.length?{keys:[cp1(pub)].concat(o.map(cp1))}:cp1(pub))],{type:'application/json'})};
+const oldPubs=async()=>(await kvGet('oldpubs'))||[];
+async function ensureRoot(pw){let fresh=false;RROOT=await kvGet('root');if(!recOk(RROOT)){RROOT=await makeRec(pw);await kvSet('root',RROOT);fresh=true}ROOTPRIV=await unlockRec(RROOT,pw);return fresh}
+async function ensureBundle(){const keys=[cp1(PUB)].concat((await oldPubs()).filter(k=>k.x!==PUB.x||k.y!==PUB.y).map(cp1)).slice(0,8);const sig=keys.map(k=>k.x+k.y).join('|');
+ let b=await kvGet('bundle');if(b&&b.sig===sig&&b.root===RROOT.pub.x&&b.token)return b;
+ const seq=((b&&b.seq)||0)+1,s=await G.signKeys(ROOTPRIV,keys,seq);b={sig,seq,token:s.token,root:RROOT.pub.x};await kvSet('bundle',b);return b}
+async function afterUnlock(pw){try{const fresh=await ensureRoot(pw);await ensureBundle();if(fresh)setTimeout(rootSheet,300)}catch(e){toast('ساخت کلید ریشه ممکن نشد: '+e.message)}}
+function rootSheet(){sheet('<h3>کلید ریشه ساخته شد</h3><div class="msg w">این یک‌بار انجام می‌شود. «کلید ریشه» را در بستهٔ APK/وب لایت و ادمین بگذارید (فایل license-root.json) و «بستهٔ کلید» را نیز؛ از این پس تغییر کلید لایسنس نیاز به ساخت دوبارهٔ APK ندارد. یک فایل پشتیبان تازه هم بگیرید (کلید ریشه را هم در بر دارد).</div><div class="row"><button class="btn" id="rtA">کلید ریشه</button><button class="btn" id="rtB">بستهٔ کلید</button></div><button class="btn s w" id="rtC" style="margin-top:8px">فایل پشتیبان تازه</button><button class="btn s w" id="rtX" style="margin-top:8px">بستن</button>');
+ $('#rtA').onclick=dlRoot;$('#rtB').onclick=dlKeys;$('#rtC').onclick=async()=>download(await bakBlob(REC),'GeoNegar-License-Key-Backup.gnlk');$('#rtX').onclick=closeSheet}
+const dlRoot=()=>download(new Blob([JSON.stringify(Object.assign(cp1(RROOT.pub),CFG.uK?{url:CFG.uK}:{}))],{type:'application/json'}),'license-root.json');
+const dlKeys=async()=>{const b=await ensureBundle();download(new Blob([b.token],{type:'text/plain'}),'license-keys.gnk')};
+async function keepOld(p){if(!p)return;const l=await oldPubs();if(!l.some(k=>k.x===p.x&&k.y===p.y)){l.push(cp1(p));await kvSet('oldpubs',l)}}
 /* ---------- محدودیت تلاش ---------- */
 const fl=()=>{try{return JSON.parse(localStorage.getItem('gnl_f')||'{"n":0,"t":0}')}catch(e){return{n:0,t:0}}};
 const setFl=v=>{try{localStorage.setItem('gnl_f',JSON.stringify(v))}catch(e){}};
 function waitLeft(){const f=fl();if(f.n<5)return 0;const w=Math.min(900,30*Math.pow(2,f.n-5))*1000;return Math.max(0,f.t+w-Date.now())}
 /* ---------- نمایش صفحه‌ها ---------- */
 function view(id){['setup','lock','main'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==id))}
-function tab(t){['issue','list','set'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='list')renderList();if(t==='set')renderSet();window.scrollTo(0,0)}
+function tab(t){['issue','list','set','help'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='list')renderList();if(t==='set')renderSet();window.scrollTo(0,0)}
 $$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 async function enter(){view('main');$('#hSub').textContent='نسخهٔ '+fa(VER);tab('issue');await loadCfg()}
-async function loadCfg(){const c=await kvGet('cfg');if(c)CFG=Object.assign(CFG,c);$('#uL').value=CFG.uL||'';$('#uA').value=CFG.uA||''}
+async function loadCfg(){const c=await kvGet('cfg');if(c)CFG=Object.assign(CFG,c);$('#uL').value=CFG.uL||'';$('#uA').value=CFG.uA||'';$('#uK').value=CFG.uK||''}
 async function boot(){
  try{REC=await kvGet('key')}catch(e){REC=null}
  if(recOk(REC)){PUB=REC.pub;view('lock');$('#lPw').focus()}else view('setup');
@@ -385,12 +474,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Da
 $('#sGo').onclick=async()=>{const a=$('#sPw').value,b=$('#sPw2').value;
  if(a.length<10)return msg('#sMsg','e','رمز باید دست‌کم ۱۰ نویسه باشد.');if(a!==b)return msg('#sMsg','e','دو رمز یکسان نیست.');
  msg('#sMsg','i','در حال ساخت کلید…');$('#sGo').disabled=true;
- try{REC=await makeRec(a);await kvSet('key',REC);PUB=REC.pub;PRIV=await unlockRec(REC,a);$('#sPw').value=$('#sPw2').value='';await enter();download(bakBlob(REC),'GeoNegar-License-Key-Backup.gnlk');sheet('<h3>کلید ساخته شد</h3><div class="msg w">فایل پشتیبان (GeoNegar-License-Key-Backup.gnlk) دانلود شد. آن را در جای امن نگه دارید؛ بدون آن، با گم شدن گوشی کلید از بین می‌رود.</div><button class="btn w" id="okB">متوجه شدم</button>');$('#okB').onclick=closeSheet}
+ try{await keepOld(PUB);REC=await makeRec(a);await kvSet('key',REC);PUB=REC.pub;PRIV=await unlockRec(REC,a);await ensureRoot(a);await ensureBundle();$('#sPw').value=$('#sPw2').value='';await enter();download(await bakBlob(REC),'GeoNegar-License-Key-Backup.gnlk');sheet('<h3>کلید ساخته شد</h3><div class="msg w">کلید ریشه هم ساخته شد (در تنظیمات: «بستهٔ کلید»). فایل پشتیبان (GeoNegar-License-Key-Backup.gnlk) دانلود شد. آن را در جای امن نگه دارید؛ بدون آن، با گم شدن گوشی کلید از بین می‌رود.</div><button class="btn w" id="okB">متوجه شدم</button>');$('#okB').onclick=closeSheet}
  catch(e){msg('#sMsg','e','ساخت کلید ممکن نشد: '+e.message)}$('#sGo').disabled=false};
 /* ---------- قفل ---------- */
 async function tryUnlock(){const w=waitLeft();if(w>0)return msg('#lMsg','e','تلاش‌های ناموفق زیاد بود؛ '+fa(Math.ceil(w/1000))+' ثانیه دیگر دوباره امتحان کنید.');
  const pw=$('#lPw').value;if(!pw)return;msg('#lMsg','i','در حال بررسی…');$('#lGo').disabled=true;
- try{PRIV=await unlockRec(REC,pw);setFl({n:0,t:0});$('#lPw').value='';msg('#lMsg','','');await enter()}
+ try{PRIV=await unlockRec(REC,pw);setFl({n:0,t:0});$('#lPw').value='';msg('#lMsg','','');await afterUnlock(pw);await enter()}
  catch(e){const f=fl();f.n++;f.t=Date.now();setFl(f);msg('#lMsg','e','رمز نادرست است.')}$('#lGo').disabled=false}
 $('#lGo').onclick=tryUnlock;$('#lPw').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});
 /* ---------- بازیابی از پشتیبان ---------- */
@@ -399,11 +488,11 @@ const pickRestore=f=>{restoreFrom=f;$('#fRestore').value='';$('#fRestore').click
 $('#sRestore').onclick=()=>pickRestore('setup');$('#lRestore').onclick=()=>pickRestore('lock');
 $('#fRestore').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  if(f.size>20000)return toast('فایل پشتیبان معتبر نیست (حجم نامعمول)');
- let rec;try{const j=JSON.parse(await f.text());rec=j.rec}catch(x){return toast('فایل پشتیبان معتبر نیست')}
+ let rec,jroot,jolds,jb;try{const j=JSON.parse(await f.text());rec=j.rec;jroot=j.root;jolds=j.olds;jb=j.bundle}catch(x){return toast('فایل پشتیبان معتبر نیست')}
  if(!recOk(rec))return toast('فایل پشتیبان معتبر نیست');
  sheet('<h3>بازیابی کلید</h3>'+(restoreFrom==='lock'?'<div class="msg w">کلید فعلی این دستگاه با کلید فایل جایگزین می‌شود؛ فهرست لایسنس‌ها حفظ می‌ماند.</div>':'')+'<label>رمز مدیر مربوط به این فایل</label><input type="password" id="rPw"><div id="rMsg"></div><div class="row" style="margin-top:10px"><button class="btn" id="rGo">بازیابی</button><button class="btn s" id="rX">انصراف</button></div>');
  $('#rX').onclick=closeSheet;
- $('#rGo').onclick=async()=>{msg('#rMsg','i','در حال بررسی…');try{const k=await unlockRec(rec,$('#rPw').value);REC=rec;PUB=rec.pub;PRIV=k;await kvSet('key',rec);closeSheet();toast('کلید بازیابی شد');await enter()}catch(x){msg('#rMsg','e','رمز نادرست است.')}}};
+ $('#rGo').onclick=async()=>{msg('#rMsg','i','در حال بررسی…');try{const k=await unlockRec(rec,$('#rPw').value);if(PUB&&PUB.x!==rec.pub.x)await keepOld(PUB);REC=rec;PUB=rec.pub;PRIV=k;await kvSet('key',rec);if(recOk(jroot)){try{await unlockRec(jroot,$('#rPw').value);await kvSet('root',jroot)}catch(e2){}}if(Array.isArray(jolds))for(const q of jolds)if(q&&q.x&&q.y)await keepOld(q);if(jb&&jb.token&&jb.sig&&typeof jb.seq==='number'){const cb=await kvGet('bundle');if(!cb||cb.seq<=jb.seq)await kvSet('bundle',jb)}await afterUnlock($('#rPw').value);closeSheet();toast('کلید بازیابی شد');await enter()}catch(x){msg('#rMsg','e','رمز نادرست است.')}}};
 /* ---------- اسکن و خواندن QR کد دستگاه ---------- */
 let scStream=null,scTimer=0;
 function stopScan(){clearInterval(scTimer);if(scStream){scStream.getTracks().forEach(t=>t.stop());scStream=null}const v=$('#scV');if(v)v.srcObject=null}
@@ -549,15 +638,18 @@ $('#lq').oninput=renderList;
 $('#lCsv').onclick=async()=>{const all=(await logAll()).sort((a,b)=>b.i-a.i);if(!all.length)return toast('فهرست خالی است');const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
  download(new Blob(['\ufeff'+['نام,برنامه,کد دستگاه,تاریخ صدور,انقضا,قفل PIN'].concat(all.map(r=>[r.n,AN[r.a],r.d,jf(r.i),jf(r.e),r.pinned?'بله':'خیر'].map(q).join(','))).join('\r\n')],{type:'text/csv;charset=utf-8'}),'GeoNegar-License-List.csv')};
 /* ---------- تنظیمات ---------- */
-async function renderSet(){$('#sFp').textContent=await G.fingerprint(PUB);$('#sCnt').textContent=fa((await logAll()).length)}
-$('#sPubDl').onclick=()=>download(pubBlob(PUB),'license-public.json');
-$('#sBakDl').onclick=()=>download(bakBlob(REC),'GeoNegar-License-Key-Backup.gnlk');
-$('#uSave').onclick=async()=>{const l=$('#uL').value.trim(),a=$('#uA').value.trim();for(const u of[l,a])if(u&&!/^https?:\/\/\S+$/i.test(u))return toast('آدرس باید با https:// شروع شود');CFG.uL=l;CFG.uA=a;await kvSet('cfg',CFG);toast('ذخیره شد')};
+async function renderSet(){$('#sFp').textContent=await G.fingerprint(PUB);if(RROOT){$('#rFp').textContent=await G.fingerprint(RROOT.pub);const b=await kvGet('bundle');$('#rSeq').textContent=fa(b?b.seq:0)}$('#sCnt').textContent=fa((await logAll()).length)}
+$('#sPubDl').onclick=async()=>download(pubBlob(PUB,await oldPubs()),'license-public.json');
+$('#sBakDl').onclick=async()=>download(await bakBlob(REC),'GeoNegar-License-Key-Backup.gnlk');
+$('#rKeys').onclick=dlKeys;$('#rRootDl').onclick=dlRoot;
+$('#rRotate').onclick=()=>{sheet('<h3>ساخت کلید امضای جدید</h3><div class="msg w">کلید قبلی در بستهٔ کلید می‌ماند و لایسنس‌های قبلی معتبر می‌مانند. بعد از ساخت، «بستهٔ کلید» جدید را به برنامه‌ها برسانید (فایل در مخزن یا از تنظیمات برنامه).</div><label>رمز مدیر</label><input type="password" id="rtPw"><div id="rtM"></div><div class="row" style="margin-top:10px"><button class="btn" id="rtGo">ساخت</button><button class="btn s" id="rtN">انصراف</button></div>');
+ $('#rtN').onclick=closeSheet;$('#rtGo').onclick=async()=>{const pw=$('#rtPw').value;msg('#rtM','i','در حال ساخت…');try{await unlockRec(REC,pw);await keepOld(PUB);REC=await makeRec(pw);await kvSet('key',REC);PUB=REC.pub;PRIV=await unlockRec(REC,pw);await ensureBundle();closeSheet();await renderSet();toast('کلید جدید ساخته شد');dlKeys();download(await bakBlob(REC),'GeoNegar-License-Key-Backup.gnlk')}catch(e){msg('#rtM','e','رمز نادرست است یا ساخت ممکن نشد.')}}};
+$('#uSave').onclick=async()=>{const l=$('#uL').value.trim(),a=$('#uA').value.trim();for(const u of[l,a])if(u&&!/^https?:\/\/\S+$/i.test(u))return toast('آدرس باید با https:// شروع شود');const k=$('#uK').value.trim();if(k&&!/^https:\/\/\S+$/i.test(k))return toast('آدرس بستهٔ کلید باید با https:// شروع شود');CFG.uL=l;CFG.uA=a;CFG.uK=k;await kvSet('cfg',CFG);toast('ذخیره شد')};
 $('#cpGo').onclick=async()=>{const o=$('#cpOld').value,n=$('#cpNew').value;if(n.length<10)return msg('#cpMsg','e','رمز جدید باید دست‌کم ۱۰ نویسه باشد.');
- msg('#cpMsg','i','در حال تغییر…');try{const p8=await unwrapP8(REC,o),nr=await wrapRec(REC.pub,p8,n);REC=nr;await kvSet('key',nr);$('#cpOld').value=$('#cpNew').value='';msg('#cpMsg','o','رمز تغییر کرد. اکنون فایل پشتیبان تازه بگیرید.')}catch(e){msg('#cpMsg','e','رمز فعلی نادرست است.')}};
-$('#sReset').onclick=async()=>{if(!await ask('کلید امضا و فهرست لایسنس‌ها برای همیشه از این دستگاه پاک می‌شود. بدون فایل پشتیبان قابل بازگشت نیست. ادامه می‌دهید؟','ادامه','انصراف',true))return;
+ msg('#cpMsg','i','در حال تغییر…');try{const p8=await unwrapP8(REC,o),nr=await wrapRec(REC.pub,p8,n);REC=nr;await kvSet('key',nr);if(RROOT){const rp=await unwrapP8(RROOT,o);RROOT=await wrapRec(RROOT.pub,rp,n);await kvSet('root',RROOT)}$('#cpOld').value=$('#cpNew').value='';msg('#cpMsg','o','رمز تغییر کرد. اکنون فایل پشتیبان تازه بگیرید.')}catch(e){msg('#cpMsg','e','رمز فعلی نادرست است.')}};
+$('#sReset').onclick=async()=>{if(!await ask('کلید امضا، کلید ریشه و فهرست لایسنس‌ها برای همیشه از این دستگاه پاک می‌شود (برنامه‌هایی که با کلید ریشهٔ فعلی ساخته شده‌اند، بستهٔ کلید جدید را نمی‌پذیرند). بدون فایل پشتیبان قابل بازگشت نیست. ادامه می‌دهید؟','ادامه','انصراف',true))return;
  sheet('<h3>تأیید نهایی</h3><p>برای تأیید، کلمهٔ «حذف» را بنویسید.</p><input type="text" id="rz"><div class="row" style="margin-top:10px"><button class="btn d" id="rzY">پاک کن</button><button class="btn s" id="rzN">انصراف</button></div>');
- $('#rzN').onclick=closeSheet;$('#rzY').onclick=async()=>{if($('#rz').value.trim()!=='حذف')return toast('کلمه درست نیست');await clearAll();try{localStorage.removeItem('gnl_f')}catch(e){}PRIV=null;REC=null;PUB=null;closeSheet();view('setup');toast('همه چیز پاک شد')}};
+ $('#rzN').onclick=closeSheet;$('#rzY').onclick=async()=>{if($('#rz').value.trim()!=='حذف')return toast('کلمه درست نیست');{const keep=await oldPubs();if(PUB&&!keep.some(k=>k.x===PUB.x))keep.push(cp1(PUB));await clearAll();if(keep.length)await kvSet('oldpubs',keep)}RROOT=null;ROOTPRIV=null;try{localStorage.removeItem('gnl_f')}catch(e){}PRIV=null;REC=null;PUB=null;closeSheet();view('setup');toast('همه چیز پاک شد')}};
 /* ---------- شروع ---------- */
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 boot();
